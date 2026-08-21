@@ -1,0 +1,30 @@
+---
+import { LOCALES, LOCALE_LABELS, localePath, type Locale } from '../lib/locales';
+
+interface Props {
+  currentLocale: Locale;
+  currentPath: string;
+}
+
+function switchLocale(targetLocale: Locale): string {
+  const segments = currentPath.split('/').filter(Boolean);
+  if (segments[0] === targetLocale) {
+    return currentPath;
+  }
+  segments[0] = targetLocale;
+  return '/' + segments.join('/');
+}
+
+const { currentLocale, currentPath } = Astro.props;
+---
+
+<div class="language-switcher">
+  {LOCALES.map((locale) => (
+    <a
+      href={switchLocale(locale)}
+      class:list={['lang-link', { active: locale === currentLocale }]}
+    >
+      {LOCALE_LABELS[locale]}
+    </a>
+  ))}
+</div>

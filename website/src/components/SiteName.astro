@@ -1,0 +1,14 @@
+---
+import { getSiteSettings } from '../lib/queries';
+import { type Locale } from '../lib/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const settings = await getSiteSettings(locale);
+const siteName = settings?.translations[0]?.siteName || 'Kanapis';
+---
+
+{siteName}

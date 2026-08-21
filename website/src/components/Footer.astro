@@ -1,0 +1,12 @@
+---
+import type { Locale } from '../lib/locales';
+import SiteName from '../components/SiteName.astro';
+---
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <p>
+      &copy; {new Date().getFullYear()} <SiteName />. All rights reserved.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProducts, getSiteSettings } from '../../lib/queries';
+
+const locale = Astro.currentLocale || 'en';
+const products = await getProducts(locale);
+const settings = await getSiteSettings(locale);
+const siteName = settings?.translations[0]?.siteName || 'Kanapis';
+const tagline = settings?.translations[0]?.tagline || '';
+---
+
+<BaseLayout title={`${siteName} - ${tagline}`} description={tagline} locale={locale}>
+  <section class="hero">
+    <div class="hero-container">
+      <h1>{siteName}</h1>
+      <p>{tagline}</p>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="products-container">
+      <h2>Products</h2>
+      <div class="product-grid">
+        {products.map((product) => {
+          const translation = product.translations[0];
+          if (!translation) return null;
+          return (
+            <a href={`/${locale}/products/${translation.slug?.current}`} class="product-card">
+              {product.heroImage && (
+                <img
+                  src={`https://cdn.sanity.io/images/${import.meta.env.PUBLIC_SANITY_PROJECT_ID}/${import.meta.env.PUBLIC_SANITY_DATASET}-${product.heroImage.asset._ref.split('-')[1]}x${product.heroImage.asset._ref.split('-')[2]}.jpg`}
+                  alt={product.heroImage.alt || translation.title}
+                  loading="lazy"
+                />
+              )}
+              <h3>{translation.title}</h3>
+              <p>{translation.shortDescription}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    padding: 4rem 0;
+  }
+
+  .hero-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero p {
+    font-size: 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .products {
+    padding: 4rem 0;
+  }
+
+  .products-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .products h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .product-card h3 {
+    padding: 1rem 1rem 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .product-card p {
+    padding: 0 1rem 1rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+</style>

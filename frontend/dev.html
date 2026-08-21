@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanapis Configurator — Dev Harness</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      #harness {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .panel {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .events {
+        font-family: monospace;
+        font-size: 12px;
+        max-height: 300px;
+        overflow-y: auto;
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 12px;
+        border-radius: 4px;
+      }
+      .event-entry {
+        margin-bottom: 8px;
+        border-bottom: 1px solid #333;
+        padding-bottom: 8px;
+      }
+      .event-type {
+        color: #569cd6;
+        font-weight: bold;
+      }
+      .event-detail {
+        color: #ce9178;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="harness">
+      <div class="panel">
+        <h2>Configurator</h2>
+        <kanapis-configurator
+          id="configurator"
+          product-id="test-product"
+          model-id="test-model"
+          display-name="Kanapis Test Product"
+          config='{"width":5000,"depth":4000,"height":2500}'
+          style="display: block; width: 100%; height: 500px; border: 1px solid #ccc;"
+        ></kanapis-configurator>
+      </div>
+      <div class="panel">
+        <h3>Events</h3>
+        <div id="events" class="events">Waiting for events...</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module">
+      const eventsEl = document.getElementById('events');
+      const configurator = document.getElementById('configurator');
+
+      if (configurator && eventsEl) {
+        const eventNames = ['modelLoaded', 'configurationChanged', 'configuratorError'];
+        eventNames.forEach((eventName) => {
+          configurator.addEventListener(eventName, (event) => {
+            const entry = document.createElement('div');
+            entry.className = 'event-entry';
+            entry.innerHTML =
+              '<div class="event-type">' +
+              eventName +
+              '</div><div class="event-detail">' +
+              JSON.stringify(event.detail, null, 2) +
+              '</div>';
+            eventsEl.insertBefore(entry, eventsEl.firstChild);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

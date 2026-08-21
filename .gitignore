@@ -1,0 +1,38 @@
+# Node modules
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+frontend/dist/
+frontend/dist-ssr/
+website/dist/
+
+# Python
+backend/.venv/
+backend/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.azure-functions/
+backend/local.settings.json
+
+# Environment
+.env
+.env.*
+!.env.example
+website/.env
+website/.env.local
+sanity/.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Azure
+*.azurefunctions/

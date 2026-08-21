@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Configurator from '../../../components/Configurator.astro';
+import { getProductBySlug } from '../../../lib/queries';
+import type { Locale } from '../../../lib/locales';
+
+export async function getStaticPaths() {
+  try {
+    const { createSanityClient } = await import('../../../lib/sanity');
+    const client = createSanityClient();
+    const query = `*[_type == "product" && translations[language == "en"]] {
+      "slug": translations[_type == "translation" && language == "en"][0].slug.current
+    }`;
+    const products = await client.fetch<{ slug: string }[]>(query);
+    return products.map((product) => ({
+      params: { slug: product.slug },
+      props: { locale: 'en' as Locale },
+    }));
+  } catch {
+    return [];
+  }
+}
+
+const { locale } = Astro.props;
+const { slug } = Astro.params;
+const product = await getProductBySlug(locale, slug as string);
+
+if (!product) {
+  return Astro.redirect('/en/');
+}
+
+const translation = product.translations[0];
+const config = product.configurationDefaults || {};
+const options = product.configurationOptions || {};
+---
+
+<BaseLayout title={translation?.title || 'Product'} description={translation?.shortDescription} locale={locale}>
+  <article class="product-page">
+    <div class="product-header">
+      <h1>{translation?.title}</h1>
+      <p>{translation?.shortDescription}</p>
+    </div>
+
+    {product.heroImage && (
+      <div class="product-hero-image">
+        <img
+          src={`https://cdn.sanity.io/images/${import.meta.env.PUBLIC_SANITY_PROJECT_ID}/${import.meta.env.PUBLIC_SANITY_DATASET}-${product.heroImage.asset._ref.split('-')[1]}x${product.heroImage.asset._ref.split('-')[2]}.jpg`}
+          alt={product.heroImage.alt || translation?.title || ''}
+        />
+      </div>
+    )}
+
+    <div class="product-content">
+      <div class="configurator-wrapper">
+        <Configurator
+          productId={product._id}
+          modelId={product._id}
+          displayName={translation?.title || product._id}
+          config={config}
+          options={options}
+        />
+      </div>
+
+      {translation?.description && (
+        <div class="product-description">
+          <div set:html={translation.description} />
+        </div>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .product-page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .product-header {
+    margin-bottom: 2rem;
+  }
+
+  .product-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-header p {
+    font-size: 1.125rem;
+    color: var(--color-muted);
+  }
+
+  .product-hero-image {
+    margin-bottom: 2rem;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .product-hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .product-content {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .configurator-wrapper {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    min-height: 600px;
+  }
+
+  .product-description {
+    line-height: 1.8;
+  }
+
+  .product-description :global(p) {
+    margin-bottom: 1rem;
+  }
+</style>

@@ -1,0 +1,123 @@
+---
+import { LOCALES, LOCALE_LABELS, type Locale } from '../lib/locales';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SiteName from '../components/SiteName.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  locale: Locale;
+}
+
+const { title, description, image, locale } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {image && <meta property="og:image" content={image} />}
+    <link rel="canonical" href={canonical} />
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(`/${l}${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`, Astro.site).href} />
+    ))}
+  </head>
+  <body>
+    <Header currentLocale={locale} currentPath={Astro.url.pathname} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --color-bg: #ffffff;
+    --color-text: #1a1a1a;
+    --color-accent: #2d5a27;
+    --color-muted: #6b7280;
+    --font-body: system-ui, sans-serif;
+    --max-width: 1200px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.6;
+  }
+
+  .site-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 0;
+  }
+
+  .nav-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .language-switcher {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .lang-link {
+    text-decoration: none;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+
+  .lang-link.active {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .site-footer {
+    border-top: 1px solid #e5e7eb;
+    padding: 2rem 0;
+    margin-top: 4rem;
+  }
+
+  .footer-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+</style>

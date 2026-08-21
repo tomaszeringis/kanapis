@@ -1,0 +1,20 @@
+---
+import { LOCALES, LOCALE_LABELS, localePath, type Locale } from '../lib/locales';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  currentLocale: Locale;
+  currentPath: string;
+}
+
+const { currentLocale, currentPath } = Astro.props;
+---
+
+<header class="site-header">
+  <nav class="nav-container">
+    <a href={localePath(currentLocale, 'home')} class="logo">Kanapis</a>
+    <div class="nav-links">
+      <LanguageSwitcher currentLocale={currentLocale} currentPath={currentPath} />
+    </div>
+  </nav>
+</header>

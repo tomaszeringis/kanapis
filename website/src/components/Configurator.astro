@@ -1,0 +1,27 @@
+---
+interface Props {
+  productId: string;
+  modelId: string;
+  displayName: string;
+  config?: Record<string, unknown>;
+  options?: Record<string, unknown>;
+}
+
+const { productId, modelId, displayName, config = {}, options = {} } = Astro.props;
+const configuratorUrl = import.meta.env.PUBLIC_CONFIGURATOR_URL || '/assets/kanapis-configurator.js';
+---
+
+<script>
+  const script = document.createElement('script');
+  script.src = configuratorUrl;
+  script.async = true;
+  document.head.appendChild(script);
+</script>
+
+<kanapis-configurator
+  product-id={productId}
+  model-id={modelId}
+  display-name={displayName}
+  config={JSON.stringify(config)}
+  options={JSON.stringify(options)}
+></kanapis-configurator>
