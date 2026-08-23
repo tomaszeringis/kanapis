@@ -1,0 +1,2782 @@
+{
+  "homepage": {
+    "url": "https://www.kanapis.com/",
+    "header_elements": [
+      {
+        "tag": "header",
+        "id": "SITE_HEADER",
+        "class": "t35nUu SITE_HEADER wixui-header",
+        "text": "About Us\n\nShipping & Returns\n\nGet it done\n\nHELP CENTER\n\nRange\n\nRoof and roof hinges\n\nDoor's and window's\n\nServices\n\nContact us\n\nLog In",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 303
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "block",
+          "position": "sticky",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "50"
+        }
+      },
+      {
+        "tag": "nav",
+        "id": "comp-kobgg0u9navContainer",
+        "class": "nzOiVF",
+        "text": "Range\n\nRoof and roof hinges\n\nDoor's and window's\n\nServices\n\nContact us",
+        "rect": {
+          "x": 42,
+          "y": 237,
+          "width": 692,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "flex",
+          "position": "absolute",
+          "flexDirection": "column",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "header",
+        "id": "",
+        "class": "PSTpAV",
+        "text": "We don’t have any products to\nshow here right now.",
+        "rect": {
+          "x": 240,
+          "y": 1619,
+          "width": 960,
+          "height": 58
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "90px",
+          "marginBottom": "24px",
+          "marginLeft": "185px",
+          "marginRight": "185px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "center",
+          "display": "block",
+          "position": "static",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "nav_items": [
+      {
+        "tag": "a",
+        "text": "Range",
+        "href": "https://www.kanapis.com/shop",
+        "rect": {
+          "x": 42,
+          "y": 237,
+          "width": 79,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": "",
+        "rect": {
+          "x": 121,
+          "y": 237,
+          "width": 24,
+          "height": 24
+        },
+        "computed": {
+          "fontFamily": "Arial",
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "center",
+          "display": "block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Shed panels",
+        "href": "https://www.kanapis.com/shed-panels",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Fences",
+        "href": "https://www.kanapis.com/paint-supplies",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Pergola",
+        "href": "https://www.kanapis.com/pergola",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Home & Decor",
+        "href": "https://www.kanapis.com/home-and-decor",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Lighting & Electrical",
+        "href": "https://www.kanapis.com/lighting-and-electrical",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Roof and roof hinges",
+        "href": "https://www.kanapis.com/storage-and-organization",
+        "rect": {
+          "x": 121,
+          "y": 237,
+          "width": 187,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Door's and window's",
+        "href": "https://www.kanapis.com/services-7",
+        "rect": {
+          "x": 308,
+          "y": 237,
+          "width": 185,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Services",
+        "href": "https://www.kanapis.com/services",
+        "rect": {
+          "x": 493,
+          "y": 237,
+          "width": 91,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Contact us",
+        "href": "https://www.kanapis.com/contact-6",
+        "rect": {
+          "x": 584,
+          "y": 237,
+          "width": 111,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      }
+    ],
+    "footer_elements": [
+      {
+        "tag": "footer",
+        "id": "SITE_FOOTER",
+        "class": "HQtdHX SITE_FOOTER wixui-footer",
+        "text": "PRODUCTS\n\nWooden Sheds\n\nCUSTOMER SERVICE\n\nContact Us\n\nServices\n\nHelp Center \n\nABOUT US\n\nAbout Us\n\nRESOURCES\n\nDeals & Offers \n\nDIY Projects & Ideas\n\nFOLLOW\n\nInstagram\n\nFacebook\n\nYouTube\n\nTwitter\n\nPinte",
+        "rect": {
+          "x": 0,
+          "y": 4436,
+          "width": 1440,
+          "height": 561
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "block",
+          "position": "relative",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "footer_links": [
+      {
+        "text": "Wooden Sheds",
+        "href": "https://www.kanapis.com/shed-panels",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Contact Us",
+        "href": "https://www.kanapis.com/contact-6",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Services",
+        "href": "https://www.kanapis.com/services",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Help Center",
+        "href": "https://www.kanapis.com/help-center",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "About Us",
+        "href": "https://www.kanapis.com/about-us",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Deals & Offers",
+        "href": "https://www.kanapis.com/deals-and-offers",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "DIY Projects & Ideas",
+        "href": "https://www.kanapis.com/diy-project-and-ideas",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Instagram",
+        "href": "https://www.instagram.com/mbkanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Facebook",
+        "href": "https://www.facebook.com/MBKanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "YouTube",
+        "href": "https://www.youtube.com/channel/UC7c_tVddneXhLUjSxMp36aQ",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Twitter",
+        "href": "https://twitter.com/MBKanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Pinterest",
+        "href": "https://www.pinterest.com/MB_kanapis/",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Shipping & Returns",
+        "href": "https://www.kanapis.com/shipping-and-returns",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Terms & Conditions",
+        "href": "https://www.kanapis.com/terms-and-conditions",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Payment Methods",
+        "href": "https://www.kanapis.com/terms-and-conditions",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      }
+    ],
+    "sections": {
+      "header": {
+        "tag": "header",
+        "id": "SITE_HEADER",
+        "class": "t35nUu SITE_HEADER wixui-header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 302.53125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottom": "0px none rgb(0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "position": "sticky",
+          "zIndex": "50"
+        }
+      },
+      "footer": {
+        "tag": "footer",
+        "id": "SITE_FOOTER",
+        "class": "HQtdHX SITE_FOOTER wixui-footer",
+        "rect": {
+          "x": 0,
+          "y": 4436.0625,
+          "width": 1440,
+          "height": 561.203125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTop": "0px none rgb(0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        }
+      },
+      "main": {
+        "tag": "main",
+        "id": "PAGES_CONTAINER",
+        "class": "PAGES_CONTAINER",
+        "rect": {
+          "x": 0,
+          "y": 302.53125,
+          "width": 1440,
+          "height": 4133.53125
+        }
+      }
+    },
+    "product_sections": []
+  },
+  "product": {
+    "url": "https://www.kanapis.com/product-page/pergola-classic",
+    "header_elements": [
+      {
+        "tag": "header",
+        "id": "SITE_HEADER",
+        "class": "t35nUu SITE_HEADER wixui-header",
+        "text": "About Us\n\nShipping & Returns\n\nGet it done\n\nHELP CENTER\n\nRange\n\nRoof and roof hinges\n\nDoor's and window's\n\nServices\n\nContact us\n\nLog In",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 303
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "block",
+          "position": "sticky",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "50"
+        }
+      },
+      {
+        "tag": "nav",
+        "id": "comp-kobgg0u9navContainer",
+        "class": "nzOiVF",
+        "text": "Range\n\nRoof and roof hinges\n\nDoor's and window's\n\nServices\n\nContact us",
+        "rect": {
+          "x": 42,
+          "y": 237,
+          "width": 692,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "flex",
+          "position": "absolute",
+          "flexDirection": "column",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "class": "Yt9tde v_adsH ujHWxY QqHAiS",
+        "text": "",
+        "rect": {
+          "x": 275,
+          "y": 363,
+          "width": 890,
+          "height": 21
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "35px",
+          "marginBottom": "60px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "flex",
+          "position": "static",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "nav_items": [
+      {
+        "tag": "a",
+        "text": "Range",
+        "href": "https://www.kanapis.com/shop",
+        "rect": {
+          "x": 42,
+          "y": 237,
+          "width": 79,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": "",
+        "rect": {
+          "x": 121,
+          "y": 237,
+          "width": 24,
+          "height": 24
+        },
+        "computed": {
+          "fontFamily": "Arial",
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "center",
+          "display": "block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Shed panels",
+        "href": "https://www.kanapis.com/shed-panels",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Fences",
+        "href": "https://www.kanapis.com/paint-supplies",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Pergola",
+        "href": "https://www.kanapis.com/pergola",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Home & Decor",
+        "href": "https://www.kanapis.com/home-and-decor",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Lighting & Electrical",
+        "href": "https://www.kanapis.com/lighting-and-electrical",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Roof and roof hinges",
+        "href": "https://www.kanapis.com/storage-and-organization",
+        "rect": {
+          "x": 121,
+          "y": 237,
+          "width": 187,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Door's and window's",
+        "href": "https://www.kanapis.com/services-7",
+        "rect": {
+          "x": 308,
+          "y": 237,
+          "width": 185,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Services",
+        "href": "https://www.kanapis.com/services",
+        "rect": {
+          "x": 493,
+          "y": 237,
+          "width": 91,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Contact us",
+        "href": "https://www.kanapis.com/contact-6",
+        "rect": {
+          "x": 584,
+          "y": 237,
+          "width": 111,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      }
+    ],
+    "footer_elements": [
+      {
+        "tag": "footer",
+        "id": "SITE_FOOTER",
+        "class": "HQtdHX SITE_FOOTER wixui-footer",
+        "text": "PRODUCTS\n\nWooden Sheds\n\nCUSTOMER SERVICE\n\nContact Us\n\nServices\n\nHelp Center \n\nABOUT US\n\nAbout Us\n\nRESOURCES\n\nDeals & Offers \n\nDIY Projects & Ideas\n\nFOLLOW\n\nInstagram\n\nFacebook\n\nYouTube\n\nTwitter\n\nPinte",
+        "rect": {
+          "x": 0,
+          "y": 2371,
+          "width": 1440,
+          "height": 561
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "block",
+          "position": "relative",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "footer_links": [
+      {
+        "text": "Wooden Sheds",
+        "href": "https://www.kanapis.com/shed-panels",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Contact Us",
+        "href": "https://www.kanapis.com/contact-6",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Services",
+        "href": "https://www.kanapis.com/services",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Help Center",
+        "href": "https://www.kanapis.com/help-center",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "About Us",
+        "href": "https://www.kanapis.com/about-us",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Deals & Offers",
+        "href": "https://www.kanapis.com/deals-and-offers",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "DIY Projects & Ideas",
+        "href": "https://www.kanapis.com/diy-project-and-ideas",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Instagram",
+        "href": "https://www.instagram.com/mbkanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Facebook",
+        "href": "https://www.facebook.com/MBKanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "YouTube",
+        "href": "https://www.youtube.com/channel/UC7c_tVddneXhLUjSxMp36aQ",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Twitter",
+        "href": "https://twitter.com/MBKanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Pinterest",
+        "href": "https://www.pinterest.com/MB_kanapis/",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Shipping & Returns",
+        "href": "https://www.kanapis.com/shipping-and-returns",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Terms & Conditions",
+        "href": "https://www.kanapis.com/terms-and-conditions",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Payment Methods",
+        "href": "https://www.kanapis.com/terms-and-conditions",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      }
+    ],
+    "sections": {
+      "header": {
+        "tag": "header",
+        "id": "SITE_HEADER",
+        "class": "t35nUu SITE_HEADER wixui-header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 302.53125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottom": "0px none rgb(0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "position": "sticky",
+          "zIndex": "50"
+        }
+      },
+      "footer": {
+        "tag": "footer",
+        "id": "SITE_FOOTER",
+        "class": "HQtdHX SITE_FOOTER wixui-footer",
+        "rect": {
+          "x": 0,
+          "y": 2371.453125,
+          "width": 1440,
+          "height": 561.203125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTop": "0px none rgb(0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        }
+      },
+      "main": {
+        "tag": "main",
+        "id": "PAGES_CONTAINER",
+        "class": "PAGES_CONTAINER",
+        "rect": {
+          "x": 0,
+          "y": 302.53125,
+          "width": 1440,
+          "height": 2068.921875
+        }
+      }
+    },
+    "product_sections": [
+      {
+        "tag": "section",
+        "class": "comp-kobc288c CeUMmm wixui-column-strip",
+        "id": "comp-kobc288c",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 74
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "5px",
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "comp-kobcb0nl CeUMmm wixui-column-strip",
+        "id": "comp-kobcb0nl",
+        "rect": {
+          "x": 56,
+          "y": 79,
+          "width": 1328,
+          "height": 136
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "14px",
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "comp-kobgebep CeUMmm wixui-column-strip",
+        "id": "comp-kobgebep",
+        "rect": {
+          "x": 0,
+          "y": 229,
+          "width": 1440,
+          "height": 70.53125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "3px",
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "Le88gL comp-lllxeqt1 wixui-section",
+        "id": "comp-lllxeqt1",
+        "rect": {
+          "x": 0,
+          "y": 302.53125,
+          "width": 1440,
+          "height": 2068.921875
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "display": "block",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "Jgs2b9",
+        "id": "",
+        "rect": {
+          "x": 275,
+          "y": 443.53125,
+          "width": 500,
+          "height": 1210
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "display": "block",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "Jgs2b9",
+        "id": "",
+        "rect": {
+          "x": 810,
+          "y": 443.53125,
+          "width": 355,
+          "height": 1210
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "display": "block",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "Va_ZoC",
+        "id": "",
+        "rect": {
+          "x": 275,
+          "y": 897.53125,
+          "width": 500,
+          "height": 736
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "display": "block",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "comp-kpl6gnql CeUMmm wixui-column-strip",
+        "id": "comp-kpl6gnql",
+        "rect": {
+          "x": 55,
+          "y": 1691.53125,
+          "width": 1330,
+          "height": 612.921875
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "67px",
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "comp-koh538ck CeUMmm wixui-column-strip",
+        "id": "comp-koh538ck",
+        "rect": {
+          "x": 56,
+          "y": 2387.453125,
+          "width": 1328,
+          "height": 293
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "16px",
+          "marginBottom": "-8px",
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "comp-kowwi3nh CeUMmm wixui-column-strip",
+        "id": "comp-kowwi3nh",
+        "rect": {
+          "x": 56,
+          "y": 2672.453125,
+          "width": 1328,
+          "height": 121
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      },
+      {
+        "tag": "section",
+        "class": "comp-koh56co1 CeUMmm wixui-column-strip",
+        "id": "comp-koh56co1",
+        "rect": {
+          "x": 56,
+          "y": 2793.453125,
+          "width": 1328,
+          "height": 113.203125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": "normal"
+        }
+      }
+    ]
+  },
+  "about": {
+    "url": "https://www.kanapis.com/about-us",
+    "header_elements": [
+      {
+        "tag": "header",
+        "id": "SITE_HEADER",
+        "class": "t35nUu SITE_HEADER wixui-header",
+        "text": "About Us\n\nShipping & Returns\n\nGet it done\n\nHELP CENTER\nEN\n\nRange\n\nRoof and roof hinges\n\nDoor's and window's\n\nServices\n\nContact us\n\nLog In\n0",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 303
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "block",
+          "position": "sticky",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "50"
+        }
+      },
+      {
+        "tag": "nav",
+        "id": "comp-kobgg0u9navContainer",
+        "class": "nzOiVF",
+        "text": "Range\n\nRoof and roof hinges\n\nDoor's and window's\n\nServices\n\nContact us",
+        "rect": {
+          "x": 42,
+          "y": 237,
+          "width": 692,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "flex",
+          "position": "absolute",
+          "flexDirection": "column",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "nav_items": [
+      {
+        "tag": "a",
+        "text": "Range",
+        "href": "https://www.kanapis.com/shop",
+        "rect": {
+          "x": 42,
+          "y": 237,
+          "width": 79,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": "",
+        "rect": {
+          "x": 121,
+          "y": 237,
+          "width": 24,
+          "height": 24
+        },
+        "computed": {
+          "fontFamily": "Arial",
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "center",
+          "display": "block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Shed panels",
+        "href": "https://www.kanapis.com/shed-panels",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Fences",
+        "href": "https://www.kanapis.com/paint-supplies",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Pergola",
+        "href": "https://www.kanapis.com/pergola",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Home & Decor",
+        "href": "https://www.kanapis.com/home-and-decor",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Lighting & Electrical",
+        "href": "https://www.kanapis.com/lighting-and-electrical",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Roof and roof hinges",
+        "href": "https://www.kanapis.com/storage-and-organization",
+        "rect": {
+          "x": 121,
+          "y": 237,
+          "width": 187,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Door's and window's",
+        "href": "https://www.kanapis.com/services-7",
+        "rect": {
+          "x": 308,
+          "y": 237,
+          "width": 185,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Services",
+        "href": "https://www.kanapis.com/services",
+        "rect": {
+          "x": 493,
+          "y": 237,
+          "width": 91,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Contact us",
+        "href": "https://www.kanapis.com/contact-6",
+        "rect": {
+          "x": 584,
+          "y": 237,
+          "width": 111,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      }
+    ],
+    "footer_elements": [
+      {
+        "tag": "footer",
+        "id": "SITE_FOOTER",
+        "class": "HQtdHX SITE_FOOTER wixui-footer",
+        "text": "PRODUCTS\n\nWooden Sheds\n\nCUSTOMER SERVICE\n\nContact Us\n\nServices\n\nHelp Center \n\nABOUT US\n\nAbout Us\n\nRESOURCES\n\nDeals & Offers \n\nDIY Projects & Ideas\n\nFOLLOW\n\nInstagram\n\nFacebook\n\nYouTube\n\nTwitter\n\nPinte",
+        "rect": {
+          "x": 0,
+          "y": 2797,
+          "width": 1440,
+          "height": 561
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "block",
+          "position": "relative",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "footer_links": [
+      {
+        "text": "Wooden Sheds",
+        "href": "https://www.kanapis.com/shed-panels",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Contact Us",
+        "href": "https://www.kanapis.com/contact-6",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Services",
+        "href": "https://www.kanapis.com/services",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Help Center",
+        "href": "https://www.kanapis.com/help-center",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "About Us",
+        "href": "https://www.kanapis.com/about-us",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Deals & Offers",
+        "href": "https://www.kanapis.com/deals-and-offers",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "DIY Projects & Ideas",
+        "href": "https://www.kanapis.com/diy-project-and-ideas",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Instagram",
+        "href": "https://www.instagram.com/mbkanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Facebook",
+        "href": "https://www.facebook.com/MBKanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "YouTube",
+        "href": "https://www.youtube.com/channel/UC7c_tVddneXhLUjSxMp36aQ",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Twitter",
+        "href": "https://twitter.com/MBKanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Pinterest",
+        "href": "https://www.pinterest.com/MB_kanapis/",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Shipping & Returns",
+        "href": "https://www.kanapis.com/shipping-and-returns",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Terms & Conditions",
+        "href": "https://www.kanapis.com/terms-and-conditions",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Payment Methods",
+        "href": "https://www.kanapis.com/terms-and-conditions",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      }
+    ],
+    "sections": {
+      "header": {
+        "tag": "header",
+        "id": "SITE_HEADER",
+        "class": "t35nUu SITE_HEADER wixui-header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 302.53125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottom": "0px none rgb(0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "position": "sticky",
+          "zIndex": "50"
+        }
+      },
+      "footer": {
+        "tag": "footer",
+        "id": "SITE_FOOTER",
+        "class": "HQtdHX SITE_FOOTER wixui-footer",
+        "rect": {
+          "x": 0,
+          "y": 2796.53125,
+          "width": 1440,
+          "height": 561.203125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTop": "0px none rgb(0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        }
+      },
+      "main": {
+        "tag": "main",
+        "id": "PAGES_CONTAINER",
+        "class": "PAGES_CONTAINER",
+        "rect": {
+          "x": 0,
+          "y": 302.53125,
+          "width": 1440,
+          "height": 2494
+        }
+      }
+    },
+    "product_sections": []
+  },
+  "contact": {
+    "url": "https://www.kanapis.com/contact-6",
+    "header_elements": [
+      {
+        "tag": "header",
+        "id": "SITE_HEADER",
+        "class": "t35nUu SITE_HEADER wixui-header",
+        "text": "About Us\n\nShipping & Returns\n\nGet it done\n\nHELP CENTER\nEN\n\nRange\n\nRoof and roof hinges\n\nDoor's and window's\n\nServices\n\nContact us\n\nLog In\n0",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 303
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "block",
+          "position": "sticky",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "50"
+        }
+      },
+      {
+        "tag": "nav",
+        "id": "comp-kobgg0u9navContainer",
+        "class": "nzOiVF",
+        "text": "Range\n\nRoof and roof hinges\n\nDoor's and window's\n\nServices\n\nContact us",
+        "rect": {
+          "x": 42,
+          "y": 237,
+          "width": 692,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "flex",
+          "position": "absolute",
+          "flexDirection": "column",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "nav_items": [
+      {
+        "tag": "a",
+        "text": "Range",
+        "href": "https://www.kanapis.com/shop",
+        "rect": {
+          "x": 42,
+          "y": 237,
+          "width": 79,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "href": "",
+        "rect": {
+          "x": 121,
+          "y": 237,
+          "width": 24,
+          "height": 24
+        },
+        "computed": {
+          "fontFamily": "Arial",
+          "fontSize": "13.3333px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "center",
+          "display": "block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Shed panels",
+        "href": "https://www.kanapis.com/shed-panels",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Fences",
+        "href": "https://www.kanapis.com/paint-supplies",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Pergola",
+        "href": "https://www.kanapis.com/pergola",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Home & Decor",
+        "href": "https://www.kanapis.com/home-and-decor",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Lighting & Electrical",
+        "href": "https://www.kanapis.com/lighting-and-electrical",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Roof and roof hinges",
+        "href": "https://www.kanapis.com/storage-and-organization",
+        "rect": {
+          "x": 121,
+          "y": 237,
+          "width": 187,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Door's and window's",
+        "href": "https://www.kanapis.com/services-7",
+        "rect": {
+          "x": 308,
+          "y": 237,
+          "width": 185,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Services",
+        "href": "https://www.kanapis.com/services",
+        "rect": {
+          "x": 493,
+          "y": 237,
+          "width": 91,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      },
+      {
+        "tag": "a",
+        "text": "Contact us",
+        "href": "https://www.kanapis.com/contact-6",
+        "rect": {
+          "x": 584,
+          "y": 237,
+          "width": 111,
+          "height": 44
+        },
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(0, 0, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "textAlign": "start",
+          "display": "inline-block"
+        }
+      }
+    ],
+    "footer_elements": [
+      {
+        "tag": "footer",
+        "id": "SITE_FOOTER",
+        "class": "HQtdHX SITE_FOOTER wixui-footer",
+        "text": "PRODUCTS\n\nWooden Sheds\n\nCUSTOMER SERVICE\n\nContact Us\n\nServices\n\nHelp Center \n\nABOUT US\n\nAbout Us\n\nRESOURCES\n\nDeals & Offers \n\nDIY Projects & Ideas\n\nFOLLOW\n\nInstagram\n\nFacebook\n\nYouTube\n\nTwitter\n\nPinte",
+        "rect": {
+          "x": 0,
+          "y": 2145,
+          "width": 1440,
+          "height": 561
+        },
+        "computed": {
+          "fontFamily": "Arial, Helvetica, sans-serif",
+          "fontSize": "10px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderTop": "0px",
+          "borderBottom": "0px",
+          "textAlign": "start",
+          "display": "block",
+          "position": "relative",
+          "flexDirection": "row",
+          "justifyContent": "normal",
+          "alignItems": "normal",
+          "gap": "normal",
+          "zIndex": "auto"
+        }
+      }
+    ],
+    "footer_links": [
+      {
+        "text": "Wooden Sheds",
+        "href": "https://www.kanapis.com/shed-panels",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Contact Us",
+        "href": "https://www.kanapis.com/contact-6",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Services",
+        "href": "https://www.kanapis.com/services",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Help Center",
+        "href": "https://www.kanapis.com/help-center",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "About Us",
+        "href": "https://www.kanapis.com/about-us",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Deals & Offers",
+        "href": "https://www.kanapis.com/deals-and-offers",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "DIY Projects & Ideas",
+        "href": "https://www.kanapis.com/diy-project-and-ideas",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Instagram",
+        "href": "https://www.instagram.com/mbkanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Facebook",
+        "href": "https://www.facebook.com/MBKanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "YouTube",
+        "href": "https://www.youtube.com/channel/UC7c_tVddneXhLUjSxMp36aQ",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Twitter",
+        "href": "https://twitter.com/MBKanapis",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Pinterest",
+        "href": "https://www.pinterest.com/MB_kanapis/",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Shipping & Returns",
+        "href": "https://www.kanapis.com/shipping-and-returns",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Terms & Conditions",
+        "href": "https://www.kanapis.com/terms-and-conditions",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      },
+      {
+        "text": "Payment Methods",
+        "href": "https://www.kanapis.com/terms-and-conditions",
+        "computed": {
+          "fontFamily": "montserrat, sans-serif",
+          "fontSize": "14px",
+          "color": "rgb(0, 0, 0)",
+          "textDecoration": "none"
+        }
+      }
+    ],
+    "sections": {
+      "header": {
+        "tag": "header",
+        "id": "SITE_HEADER",
+        "class": "t35nUu SITE_HEADER wixui-header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 302.53125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottom": "0px none rgb(0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "position": "sticky",
+          "zIndex": "50"
+        }
+      },
+      "footer": {
+        "tag": "footer",
+        "id": "SITE_FOOTER",
+        "class": "HQtdHX SITE_FOOTER wixui-footer",
+        "rect": {
+          "x": 0,
+          "y": 2144.53125,
+          "width": 1440,
+          "height": 561.203125
+        },
+        "computed": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTop": "0px none rgb(0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        }
+      },
+      "main": {
+        "tag": "main",
+        "id": "PAGES_CONTAINER",
+        "class": "PAGES_CONTAINER",
+        "rect": {
+          "x": 0,
+          "y": 302.53125,
+          "width": 1440,
+          "height": 1842
+        }
+      }
+    },
+    "product_sections": []
+  }
+}

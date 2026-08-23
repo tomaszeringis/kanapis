@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const locale = Astro.currentLocale || 'en';
+const isLt = locale === 'lt';
+---
+
+<BaseLayout 
+  title={isLt ? 'Atsijungimas ir grąžinimas' : 'Shipping and Returns'} 
+  description={isLt ? 'Prekių atsiėmimo ir grąžinimo sąlygos' : 'Shipping and returns conditions'} 
+  locale={locale}
+>
+  <main>
+    <section class="static-page">
+      <div class="container">
+        <h1>{isLt ? 'Atsijungimas ir grąžinimas' : 'Shipping and Returns'}</h1>
+        <div class="content">
+          <h2>{isLt ? 'Pristatymas' : 'Shipping'}</h2>
+          <p>{isLt ? 'Mes pristatome prekes visoje Lietuvoje per 2-3 darbo dienas. Pristatymo kaina priklauso nuo prekės svorio ir dydžio.' : 'We deliver goods throughout Lithuania within 2-3 business days. The delivery price depends on the weight and size of the product.'}</p>
+          
+          <h2>{isLt ? 'Grąžinimas' : 'Returns'}</h2>
+          <p>{isLt ? 'Prekes galite grąžinti per 14 kalendorinių dienų nuo gavimo dienos. Prekė turi būti nepanaudota, nepažeista ir originalioje pakuotėje.' : 'You can return products within 14 calendar days from the date of receipt. The product must be unused, undamaged, and in its original packaging.'}</p>
+          
+          <h2>{isLt ? 'Grąžinimo sąlygos' : 'Return conditions'}</h2>
+          <ul>
+            <li>{isLt ? 'Prekė turi būti originalioje pakuotėje' : 'Product must be in original packaging'}</li>
+            <li>{isLt ? 'Prekė neturi naudojimo ženklų' : 'Product must not have any signs of use'}</li>
+            <li>{isLt ? 'Visos priedai turi būti komplekte' : 'All accessories must be included'}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .static-page {
+    padding: 4rem 0;
+  }
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  h1 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 2rem;
+    text-transform: none;
+  }
+  .content h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 36px;
+    color: #000000;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    text-transform: none;
+  }
+  .content p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+    margin-bottom: 1rem;
+    max-width: 800px;
+  }
+  .content ul {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .content li {
+    margin-bottom: 0.5rem;
+  }
+</style>

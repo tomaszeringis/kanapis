@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const locale = Astro.currentLocale || 'en';
+const isLt = locale === 'lt';
+
+const title = 'Paint Supplies';
+const description = 'Paint supplies category';
+---
+
+<BaseLayout title={title} description={description} locale={locale}>
+  <main>
+    <section class="static-page">
+      <div class="container">
+        <h1>{title}</h1>
+        <p>{isLt ? 'Čia bus rodoma dažų ir prietaisų kategorija.' : 'Paint supplies category will be shown here.'}</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .static-page {
+    padding: 4rem 0;
+  }
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  h1 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 2rem;
+    text-transform: none;
+  }
+  p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+    max-width: 800px;
+  }
+</style>

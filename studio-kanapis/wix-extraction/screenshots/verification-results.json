@@ -1,0 +1,42 @@
+{
+  "homepage": {
+    "astro_url": "http://localhost:4322/",
+    "wix_url": "https://www.kanapis.com/",
+    "astro_screenshot": "wix-extraction\\screenshots\\homepage-astro.png",
+    "wix_screenshot": "wix-extraction\\screenshots\\homepage-wix.png",
+    "astro_ok": false,
+    "wix_ok": true
+  },
+  "product": {
+    "astro_url": "http://localhost:4322/lt/produktai/pergola-classic/",
+    "wix_url": "https://www.kanapis.com/product-page/pergola-classic",
+    "astro_screenshot": "wix-extraction\\screenshots\\product-astro.png",
+    "wix_screenshot": "wix-extraction\\screenshots\\product-wix.png",
+    "astro_ok": false,
+    "wix_ok": true
+  },
+  "about": {
+    "astro_url": "http://localhost:4322/lt/apie-mus/",
+    "wix_url": "https://www.kanapis.com/about-us",
+    "astro_screenshot": "wix-extraction\\screenshots\\about-astro.png",
+    "wix_screenshot": "wix-extraction\\screenshots\\about-wix.png",
+    "astro_ok": false,
+    "wix_ok": true
+  },
+  "contact": {
+    "astro_url": "http://localhost:4322/lt/kontaktai/",
+    "wix_url": "https://www.kanapis.com/contact-6",
+    "astro_screenshot": "wix-extraction\\screenshots\\contact-astro.png",
+    "wix_screenshot": "wix-extraction\\screenshots\\contact-wix.png",
+    "astro_ok": false,
+    "wix_ok": true
+  },
+  "help": {
+    "astro_url": "http://localhost:4322/lt/pagalba/",
+    "wix_url": "https://www.kanapis.com/help-center",
+    "astro_screenshot": "wix-extraction\\screenshots\\help-astro.png",
+    "wix_screenshot": "wix-extraction\\screenshots\\help-wix.png",
+    "astro_ok": false,
+    "wix_ok": true
+  }
+}

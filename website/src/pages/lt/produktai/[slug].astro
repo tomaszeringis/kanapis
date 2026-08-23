@@ -2,23 +2,20 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Configurator from '../../../components/Configurator.astro';
 import { getProductBySlug } from '../../../lib/queries';
+import { urlFor } from '../../../lib/sanity';
 import type { Locale } from '../../../lib/locales';
 
 export async function getStaticPaths() {
-  try {
-    const { createSanityClient } = await import('../../../lib/sanity');
-    const client = createSanityClient();
-    const query = `*[_type == "product" && translations[language == "lt"]] {
-      "slug": translations[_type == "translation" && language == "lt"][0].slug.current
-    }`;
-    const products = await client.fetch<{ slug: string }[]>(query);
-    return products.map((product) => ({
-      params: { slug: product.slug },
-      props: { locale: 'lt' as Locale },
-    }));
-  } catch {
-    return [];
-  }
+  const { createSanityClient } = await import('../../../lib/sanity');
+  const client = createSanityClient();
+  const query = `*[_type == "product" && "lt" in translations[].language] {
+    "slug": translations[_type == "translation" && language == "lt"][0].slug.current
+  }`;
+  const products = await client.fetch<{ slug: string }[]>(query);
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { locale: 'lt' as Locale },
+  }));
 }
 
 const { locale } = Astro.props;
@@ -32,69 +29,171 @@ if (!product) {
 const translation = product.translations[0];
 const config = product.configurationDefaults || {};
 const options = product.configurationOptions || {};
+const productSlug = translation?.slug?.current || slug;
+const heroImageUrl = product.heroImage ? urlFor(product.heroImage).width(1200).url() : undefined;
 ---
 
-<BaseLayout title={translation?.title || 'Product'} description={translation?.shortDescription} locale={locale}>
+<BaseLayout 
+  title={translation?.title || 'Product'} 
+  description={translation?.shortDescription} 
+  locale={locale}
+  image={heroImageUrl}
+>
+  <head slot="head">
+    <link rel="alternate" hreflang="lt" href={`https://www.kanapis.com/lt/produktai/${productSlug}/`} />
+    <link rel="alternate" hreflang="en" href={`https://www.kanapis.com/en/products/${productSlug}/`} />
+    <meta property="og:title" content={translation?.title || 'Product'} />
+    <meta property="og:description" content={translation?.shortDescription || ''} />
+    <meta property="og:url" content={`https://www.kanapis.com/lt/produktai/${productSlug}/`} />
+    <meta property="og:type" content="website" />
+    {heroImageUrl && <meta property="og:image" content={heroImageUrl} />}
+    <script type="application/ld+json">
+      {JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": translation?.title || 'Product',
+        "description": translation?.shortDescription || '',
+        "url": `https://www.kanapis.com/lt/produktai/${productSlug}/`,
+        ...(heroImageUrl && { "image": heroImageUrl }),
+      })}
+    </script>
+  </head>
+
   <article class="product-page">
-    <div class="product-header">
-      <h1>{translation?.title}</h1>
-      <p>{translation?.shortDescription}</p>
-    </div>
-
-    {product.heroImage && (
-      <div class="product-hero-image">
-        <img
-          src={`https://cdn.sanity.io/images/${import.meta.env.PUBLIC_SANITY_PROJECT_ID}/${import.meta.env.PUBLIC_SANITY_DATASET}-${product.heroImage.asset._ref.split('-')[1]}x${product.heroImage.asset._ref.split('-')[2]}.jpg`}
-          alt={product.heroImage.alt || translation?.title || ''}
-        />
+    <div class="product-container">
+      <div class="product-header">
+        <h1>{translation?.title}</h1>
+        <p>{translation?.shortDescription}</p>
       </div>
-    )}
 
-    <div class="product-content">
-      <div class="configurator-wrapper">
-        <Configurator
-          productId={product._id}
-          modelId={product._id}
-          displayName={translation?.title || product._id}
-          config={config}
-          options={options}
-        />
+      <div class="product-main">
+        <div class="product-gallery">
+          {product.heroImage && (
+            <div class="product-hero-image">
+              <img
+                src={urlFor(product.heroImage).width(1200).url()}
+                alt={product.heroImage.alt || translation?.title || ''}
+              />
+            </div>
+          )}
+          <div class="product-thumbnails">
+            <div class="thumbnail active">
+              <img src={urlFor(product.heroImage).width(200).url()} alt="" />
+            </div>
+            <div class="thumbnail">
+              <img src={urlFor(product.heroImage).width(200).url()} alt="" />
+            </div>
+            <div class="thumbnail">
+              <img src={urlFor(product.heroImage).width(200).url()} alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="product-sidebar">
+          <div class="configurator-wrapper">
+            <Configurator
+              productId={product.productId}
+              modelId={product.modelId}
+              displayName={translation?.title || product._id}
+              config={config}
+              options={options}
+            />
+          </div>
+
+          <div class="product-specs">
+            <h3>Specifikacijos</h3>
+            <ul>
+              <li><span>Medžiaga:</span> Aliuminis</li>
+              <li><span>Spalva:</span> RAL 9010</li>
+              <li><span>Garantija:</span> 5 metai</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       {translation?.description && (
         <div class="product-description">
+          <h2>Aprašymas</h2>
           <div set:html={translation.description} />
         </div>
       )}
+
+      <div class="related-products">
+        <h2>Panašūs produktai</h2>
+        <div class="related-grid">
+          <a href="#" class="related-card">
+            <img src="/assets/products/5f7821_430a9faab9ba4118bf3ac914df2cf55d~mv2.jpg" alt="Pergola Classic" />
+            <h4>Pergola Classic</h4>
+          </a>
+          <a href="#" class="related-card">
+            <img src="/assets/products/5f7821_430a9faab9ba4118bf3ac914df2cf55d~mv2.jpg" alt="Pergola Classic" />
+            <h4>Pergola Classic</h4>
+          </a>
+          <a href="#" class="related-card">
+            <img src="/assets/products/5f7821_430a9faab9ba4118bf3ac914df2cf55d~mv2.jpg" alt="Pergola Classic" />
+            <h4>Pergola Classic</h4>
+          </a>
+        </div>
+      </div>
     </div>
   </article>
 </BaseLayout>
 
 <style>
   .product-page {
+    background: #ffffff;
+    padding-bottom: 4rem;
+  }
+
+  .product-container {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: 0 56px;
   }
 
   .product-header {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid #E8E6E6;
     margin-bottom: 2rem;
   }
 
   .product-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 1rem;
+    text-transform: none;
+    letter-spacing: normal;
   }
 
   .product-header p {
-    font-size: 1.125rem;
-    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+    max-width: 800px;
+  }
+
+  .product-main {
+    display: grid;
+    grid-template-columns: 1fr 355px;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .product-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
 
   .product-hero-image {
-    margin-bottom: 2rem;
-    border-radius: 0.5rem;
+    border: 1px solid #959595;
+    border-radius: 8px;
     overflow: hidden;
+    background: #f5f5f5;
   }
 
   .product-hero-image img {
@@ -103,22 +202,183 @@ const options = product.configurationOptions || {};
     display: block;
   }
 
-  .product-content {
-    display: grid;
+  .product-thumbnails {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .thumbnail {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #959595;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+
+  .thumbnail.active {
+    border-color: #000000;
+  }
+
+  .thumbnail:hover {
+    border-color: #000000;
+  }
+
+  .thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .product-sidebar {
+    display: flex;
+    flex-direction: column;
     gap: 2rem;
   }
 
   .configurator-wrapper {
-    border: 1px solid #e5e7eb;
-    border-radius: 0.5rem;
+    border: 1px solid #959595;
+    border-radius: 8px;
     min-height: 600px;
+    background: #F0F0F0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-specs {
+    border: 1px solid #959595;
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #ffffff;
+  }
+
+  .product-specs h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: #000000;
+    margin-bottom: 1rem;
+    text-transform: none;
+  }
+
+  .product-specs ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .product-specs li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #E8E6E6;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+  }
+
+  .product-specs li:last-child {
+    border-bottom: none;
+  }
+
+  .product-specs li span {
+    color: #666666;
+    font-weight: 400;
   }
 
   .product-description {
-    line-height: 1.8;
+    margin-bottom: 4rem;
   }
 
-  .product-description :global(p) {
+  .product-description h2 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 2rem;
+    text-transform: none;
+  }
+
+  .product-description p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
     margin-bottom: 1rem;
+  }
+
+  .related-products {
+    padding-top: 3rem;
+    border-top: 1px solid #E8E6E6;
+  }
+
+  .related-products h2 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 2rem;
+    text-transform: none;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .related-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #959595;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #ffffff;
+  }
+
+  .related-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .related-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .related-card h4 {
+    font-family: var(--font-heading);
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #000000;
+    text-transform: none;
+  }
+
+  @media (max-width: 1024px) {
+    .product-main {
+      grid-template-columns: 1fr;
+    }
+    .related-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .product-container {
+      padding: 0 1.5rem;
+    }
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

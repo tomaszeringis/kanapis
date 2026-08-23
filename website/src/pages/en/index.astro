@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProducts, getSiteSettings } from '../../lib/queries';
+import { urlFor } from '../../lib/sanity';
 
 const locale = Astro.currentLocale || 'en';
 const products = await getProducts(locale);
@@ -10,14 +11,15 @@ const tagline = settings?.translations[0]?.tagline || '';
 ---
 
 <BaseLayout title={`${siteName} - ${tagline}`} description={tagline} locale={locale}>
-  <section class="hero">
+  <section class="hero reveal">
     <div class="hero-container">
       <h1>{siteName}</h1>
       <p>{tagline}</p>
+      <a href={`/${locale}/products`} class="btn-primary">View Products</a>
     </div>
   </section>
 
-  <section class="products">
+  <section class="products reveal">
     <div class="products-container">
       <h2>Products</h2>
       <div class="product-grid">
@@ -28,7 +30,7 @@ const tagline = settings?.translations[0]?.tagline || '';
             <a href={`/${locale}/products/${translation.slug?.current}`} class="product-card">
               {product.heroImage && (
                 <img
-                  src={`https://cdn.sanity.io/images/${import.meta.env.PUBLIC_SANITY_PROJECT_ID}/${import.meta.env.PUBLIC_SANITY_DATASET}-${product.heroImage.asset._ref.split('-')[1]}x${product.heroImage.asset._ref.split('-')[2]}.jpg`}
+                  src={urlFor(product.heroImage).width(800).url()}
                   alt={product.heroImage.alt || translation.title}
                   loading="lazy"
                 />
@@ -41,43 +43,91 @@ const tagline = settings?.translations[0]?.tagline || '';
       </div>
     </div>
   </section>
+
+  <section class="categories reveal">
+    <div class="categories-container">
+      <h2>Categories</h2>
+      <div class="category-grid">
+        <a href={`/${locale}/categories/lawn-and-garden`} class="category-card">Lawn and Gardening</a>
+        <a href={`/${locale}/categories/lighting-and-electrical`} class="category-card">Lighting and Electrical</a>
+        <a href={`/${locale}/categories/building-materials`} class="category-card">Building Materials</a>
+        <a href={`/${locale}/categories/paint`} class="category-card">Paint Supplies</a>
+        <a href={`/${locale}/categories/power-tools`} class="category-card">Power Tools</a>
+        <a href={`/${locale}/categories/home-decor`} class="category-card">Home Decor</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta reveal">
+    <div class="cta-container">
+      <h2>Contact Us</h2>
+      <p>Have questions? We are here to help.</p>
+      <a href={`/${locale}/contact`} class="btn-primary">Contact</a>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .hero {
-    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-    padding: 4rem 0;
+    background: #000000;
+    color: #ffffff;
+    height: 625px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
   }
 
   .hero-container {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 56px;
+    position: relative;
+    z-index: 2;
   }
 
   .hero h1 {
-    font-size: 3rem;
-    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    text-transform: none;
+    letter-spacing: normal;
   }
 
   .hero p {
-    font-size: 1.25rem;
-    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #ffffff;
+    max-width: 600px;
+    margin: 0 auto 2rem;
   }
 
   .products {
-    padding: 4rem 0;
+    background: #ffffff;
+    padding: 5rem 0;
   }
 
   .products-container {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 56px;
   }
 
   .products h2 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 3rem;
+    text-transform: none;
+    letter-spacing: normal;
   }
 
   .product-grid {
@@ -90,31 +140,119 @@ const tagline = settings?.translations[0]?.tagline || '';
     display: block;
     text-decoration: none;
     color: inherit;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.5rem;
+    border: 1px solid #959595;
+    border-radius: 8px;
     overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #ffffff;
   }
 
   .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
   }
 
   .product-card img {
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: cover;
+    display: block;
   }
 
   .product-card h3 {
-    padding: 1rem 1rem 0.5rem;
+    font-family: var(--font-heading);
+    padding: 1.25rem 1rem 0.5rem;
     font-size: 1.25rem;
+    font-weight: 600;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
   }
 
   .product-card p {
-    padding: 0 1rem 1rem;
-    color: var(--color-muted);
+    font-family: var(--font-body);
+    padding: 0 1rem 1.25rem;
+    color: #000000;
     font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .categories {
+    background: #E8E6E6;
+    padding: 5rem 0;
+  }
+
+  .categories-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+
+  .categories h2 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 3rem;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .category-card {
+    display: block;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #959595;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #000000;
+    font-family: var(--font-body);
+    font-size: 15px;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  .category-card:hover {
+    background: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+
+  .cta {
+    background: #000000;
+    color: #ffffff;
+    padding: 5rem 0;
+    text-align: center;
+  }
+
+  .cta-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+
+  .cta h2 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #ffffff;
+    margin-bottom: 1rem;
+  }
+
+  .cta p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #ffffff;
+    margin-bottom: 2rem;
   }
 </style>

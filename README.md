@@ -34,7 +34,54 @@ The core configurator has zero Wix dependencies. The Wix adapter is isolated in 
 - `frontend/` — Configurator core, Three.js viewer, Wix custom element adapter
 - `backend/` — Python Azure Functions API
 - `website/` — Astro marketing site with Sanity integration
-- `sanity/` — Sanity Studio schema and configuration
+- `studio-kanapis/` — Sanity Studio (standalone, sibling to app root)
+- `docs/` — Migration docs (wix-to-astro inspection, URL mapping, brand kit, recon)
+
+## Migration Status
+
+### Phase 2A: Reconnaissance & Tool Inspection ✅ COMPLETE
+- [x] wix-to-astro methodology inspected and documented
+- [x] Wix sitemap extracted (55 URLs across 4 sitemaps)
+- [x] Wix → Astro URL mapping documented
+- [x] Wix → Sanity content mapping documented
+- [x] Brand kit extracted (fonts: Oswald + Montserrat, colors, spacing)
+- [x] Animations inventoried via `document.getAnimations()`
+- [x] Fonts verified with `fontTools`
+- [x] Playwright browser automation completed
+
+### Phase 2B: Astro Foundation ✅ COMPLETE
+- [x] Astro project scaffolded under `website/`
+- [x] i18n routing configured (LT default, EN secondary)
+- [x] Sanity Studio exists under `studio-kanapis/`
+- [x] Build pipeline configured (CE bundle copy)
+- [x] Azure Static Web Apps workflow updated for `/website`
+- [x] Font files added to `website/public/fonts/`
+- [x] Website builds successfully (`npm run build`)
+- [x] TypeScript config in place
+
+### Phase 2C: Content Migration ✅ COMPLETE
+- [x] Migrate Wix CMS content to Sanity
+- [x] Create initial product documents (3 configurator products with LT + EN translations)
+- [x] Create siteSettings document with site name and tagline
+- [x] Verify Sanity client works from Astro build
+- [x] Product pages render with Sanity data
+- [x] Homepage displays product listing from Sanity
+- [x] GROQ queries verified and working
+
+**Seeded content:**
+- 3 products: `pergola-classic`, `bioclimatic-pergola`, `u-form-60-blind`
+- Each with LT and EN translations (title, shortDescription, description, slug)
+- Configuration options (materials, colors, roofTypes)
+- Configuration defaults (width, depth, height)
+- siteSettings with LT/EN siteName and tagline
+
+### Phase 2D: Visual Migration (Pending)
+- [ ] Rebuild Wix sections in Astro using extracted brand kit
+- [ ] Apply Oswald + Montserrat fonts
+- [ ] Apply brand colors (black, gold, link blue)
+- [ ] Embed configurator on product pages (lazy-loaded)
+- [ ] Implement language switcher
+- [ ] Fix Portable Text rendering for product descriptions
 
 ## Local Development
 
@@ -83,7 +130,7 @@ Opens at http://localhost:4321
 ### Sanity Studio
 
 ```bash
-cd sanity
+cd studio-kanapis
 npm install
 npm run dev
 ```
@@ -99,7 +146,7 @@ Opens at http://localhost:3333
 - `PUBLIC_SANITY_API_VERSION` — Sanity API version
 - `PUBLIC_CONFIGURATOR_URL` — Optional override for CE bundle URL (defaults to `/assets/kanapis-configurator.js`)
 
-### Sanity (`sanity/.env`)
+### Sanity (`studio-kanapis/.env`)
 
 - `SANITY_PROJECT_ID` — Sanity project ID
 - `SANITY_DATASET` — Sanity dataset name
@@ -131,7 +178,7 @@ cd website && npm run build
 ## Deployment
 
 Azure Static Web Apps deploys from this repository:
-- **Static app**: `website/` → `dist/`
+- **Static app**: `website/` → `website/dist/`
 - **API**: `backend/`
 
 The CE bundle is copied into `website/public/assets/` during the website build, making it available at `/assets/kanapis-configurator.js`.

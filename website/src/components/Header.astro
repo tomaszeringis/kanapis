@@ -1,6 +1,5 @@
 ---
 import { LOCALES, LOCALE_LABELS, localePath, type Locale } from '../lib/locales';
-import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
   currentLocale: Locale;
@@ -8,13 +7,111 @@ interface Props {
 }
 
 const { currentLocale, currentPath } = Astro.props;
+
+const navItems = {
+  lt: [
+    { text: 'Asortimentas', href: '/lt/parduotuvė' },
+    { text: 'Stogai ir stogo detalės', href: '/lt/kategorijos/statybinės-medžiagos' },
+    { text: 'Durys ir langai', href: '/lt/paslaugos' },
+    { text: 'Paslaugos', href: '/lt/paslaugos' },
+    { text: 'Kontaktai', href: '/lt/kontaktai' },
+  ],
+  en: [
+    { text: 'Assortment', href: '/en/shop' },
+    { text: 'Roofs and roof details', href: '/en/categories/building-materials' },
+    { text: 'Doors and windows', href: '/en/services' },
+    { text: 'Services', href: '/en/services' },
+    { text: 'Contact us', href: '/en/contact' },
+  ]
+};
+
+const isLt = currentLocale === 'lt';
+const items = isLt ? navItems.lt : navItems.en;
 ---
 
 <header class="site-header">
-  <nav class="nav-container">
-    <a href={localePath(currentLocale, 'home')} class="logo">Kanapis</a>
-    <div class="nav-links">
-      <LanguageSwitcher currentLocale={currentLocale} currentPath={currentPath} />
-    </div>
-  </nav>
+  <div class="header-container">
+    <a href={localePath(currentLocale, 'home')} class="logo">
+      <span class="logo-text">MB Kanapis</span>
+    </a>
+    <nav class="main-nav">
+      {items.map((item) => (
+        <a href={item.href} class="nav-link">
+          {item.text}
+        </a>
+      ))}
+    </nav>
+  </div>
 </header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid transparent;
+  }
+
+  .header-container {
+    max-width: 1328px;
+    margin: 0 auto;
+    padding: 0 56px;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-text {
+    font-family: 'oswald-medium', 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22.4px;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: normal;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    font-family: 'montserrat', 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 22.5px;
+    color: #0000EE;
+    text-decoration: none;
+    padding: 0;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .header-container {
+      padding: 0 1.5rem;
+    }
+    .main-nav {
+      gap: 1rem;
+    }
+    .nav-link {
+      font-size: 14px;
+    }
+  }
+</style>

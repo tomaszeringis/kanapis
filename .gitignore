@@ -6,6 +6,7 @@ frontend/node_modules/
 frontend/dist/
 frontend/dist-ssr/
 website/dist/
+website/public/assets/kanapis-configurator.js
 
 # Python
 backend/.venv/
@@ -22,7 +23,11 @@ backend/local.settings.json
 !.env.example
 website/.env
 website/.env.local
+studio-kanapis/.env
 sanity/.env
+
+# Wix extraction assets
+docs/wix-assets/
 
 # IDE
 .idea/

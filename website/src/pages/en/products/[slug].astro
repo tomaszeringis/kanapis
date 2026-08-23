@@ -2,23 +2,20 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Configurator from '../../../components/Configurator.astro';
 import { getProductBySlug } from '../../../lib/queries';
+import { urlFor } from '../../../lib/sanity';
 import type { Locale } from '../../../lib/locales';
 
 export async function getStaticPaths() {
-  try {
-    const { createSanityClient } = await import('../../../lib/sanity');
-    const client = createSanityClient();
-    const query = `*[_type == "product" && translations[language == "en"]] {
-      "slug": translations[_type == "translation" && language == "en"][0].slug.current
-    }`;
-    const products = await client.fetch<{ slug: string }[]>(query);
-    return products.map((product) => ({
-      params: { slug: product.slug },
-      props: { locale: 'en' as Locale },
-    }));
-  } catch {
-    return [];
-  }
+  const { createSanityClient } = await import('../../../lib/sanity');
+  const client = createSanityClient();
+  const query = `*[_type == "product" && "en" in translations[].language] {
+    "slug": translations[_type == "translation" && language == "en"][0].slug.current
+  }`;
+  const products = await client.fetch<{ slug: string }[]>(query);
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { locale: 'en' as Locale },
+  }));
 }
 
 const { locale } = Astro.props;
@@ -32,9 +29,35 @@ if (!product) {
 const translation = product.translations[0];
 const config = product.configurationDefaults || {};
 const options = product.configurationOptions || {};
+const productSlug = translation?.slug?.current || slug;
+const heroImageUrl = product.heroImage ? urlFor(product.heroImage).width(1200).url() : undefined;
 ---
 
-<BaseLayout title={translation?.title || 'Product'} description={translation?.shortDescription} locale={locale}>
+<BaseLayout 
+  title={translation?.title || 'Product'} 
+  description={translation?.shortDescription} 
+  locale={locale}
+  image={heroImageUrl}
+>
+  <head slot="head">
+    <link rel="alternate" hreflang="lt" href={`https://www.kanapis.com/lt/produktai/${productSlug}/`} />
+    <link rel="alternate" hreflang="en" href={`https://www.kanapis.com/en/products/${productSlug}/`} />
+    <meta property="og:title" content={translation?.title || 'Product'} />
+    <meta property="og:description" content={translation?.shortDescription || ''} />
+    <meta property="og:url" content={`https://www.kanapis.com/en/products/${productSlug}/`} />
+    <meta property="og:type" content="website" />
+    {heroImageUrl && <meta property="og:image" content={heroImageUrl} />}
+    <script type="application/ld+json">
+      {JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": translation?.title || 'Product',
+        "description": translation?.shortDescription || '',
+        "url": `https://www.kanapis.com/en/products/${productSlug}/`,
+        ...(heroImageUrl && { "image": heroImageUrl }),
+      })}
+    </script>
+  </head>
   <article class="product-page">
     <div class="product-header">
       <h1>{translation?.title}</h1>
@@ -44,7 +67,7 @@ const options = product.configurationOptions || {};
     {product.heroImage && (
       <div class="product-hero-image">
         <img
-          src={`https://cdn.sanity.io/images/${import.meta.env.PUBLIC_SANITY_PROJECT_ID}/${import.meta.env.PUBLIC_SANITY_DATASET}-${product.heroImage.asset._ref.split('-')[1]}x${product.heroImage.asset._ref.split('-')[2]}.jpg`}
+          src={urlFor(product.heroImage).width(1200).url()}
           alt={product.heroImage.alt || translation?.title || ''}
         />
       </div>
@@ -53,8 +76,8 @@ const options = product.configurationOptions || {};
     <div class="product-content">
       <div class="configurator-wrapper">
         <Configurator
-          productId={product._id}
-          modelId={product._id}
+          productId={product.productId}
+          modelId={product.modelId}
           displayName={translation?.title || product._id}
           config={config}
           options={options}
@@ -63,6 +86,7 @@ const options = product.configurationOptions || {};
 
       {translation?.description && (
         <div class="product-description">
+          <h2>Description</h2>
           <div set:html={translation.description} />
         </div>
       )}
@@ -78,23 +102,31 @@ const options = product.configurationOptions || {};
   }
 
   .product-header {
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
   }
 
   .product-header h1 {
+    font-family: var(--font-heading);
     font-size: 2.5rem;
-    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .product-header p {
+    font-family: var(--font-body);
     font-size: 1.125rem;
-    color: var(--color-muted);
+    color: var(--color-text);
+    line-height: 1.6;
   }
 
   .product-hero-image {
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
     border-radius: 0.5rem;
     overflow: hidden;
+    border: 1px solid var(--color-border);
   }
 
   .product-hero-image img {
@@ -105,20 +137,23 @@ const options = product.configurationOptions || {};
 
   .product-content {
     display: grid;
-    gap: 2rem;
+    gap: 2.5rem;
   }
 
   .configurator-wrapper {
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
     border-radius: 0.5rem;
     min-height: 600px;
+    background: var(--color-bg-light);
   }
 
   .product-description {
+    font-family: var(--font-body);
     line-height: 1.8;
+    color: var(--color-text);
   }
 
-  .product-description :global(p) {
+  .product-description p {
     margin-bottom: 1rem;
   }
 </style>

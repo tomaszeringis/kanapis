@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const locale = Astro.currentLocale || 'lt';
+const isLt = locale === 'lt';
+---
+
+<BaseLayout 
+  title={isLt ? 'Terminai ir sąlygos' : 'Terms and Conditions'} 
+  description={isLt ? 'Svetainės naudojimo taisyklės' : 'Website usage terms'} 
+  locale={locale}
+>
+  <main>
+    <section class="static-page">
+      <div class="container">
+        <h1>{isLt ? 'Terminai ir sąlygos' : 'Terms and Conditions'}</h1>
+        <div class="content">
+          <h2>{isLt ? 'Bendrosios sąlygos' : 'General terms'}</h2>
+          <p>{isLt ? 'Naudodamiesi šia svetaine jūs sutinkate su šiais terminais ir sąlygomis. Šios sąlygos reglamentuoja jūsų naudojimąsi šia svetaine.' : 'By using this website you agree to these terms and conditions. These terms govern your use of this website.'}</p>
+          
+          <h2>{isLt ? 'Intelektinė nuosavybė' : 'Intellectual property'}</h2>
+          <p>{isLt ? 'Visi šios svetainės turinys, įskaitant tekstus, paveikslėlius, logotipus ir programinę įrangą, yra MB Kanapis nuosavybė ir saugomi autorių teisių įstatymų.' : 'All content on this website, including text, images, logos, and software, is the property of MB Kanapis and is protected by copyright law.'}</p>
+          
+          <h2>{isLt ? 'Atsakomybė' : 'Liability'}</h2>
+          <p>{isLt ? 'MB Kanapis neatsako už bet kokius nuostolius, atsiradusius dėl šios svetainės turinio naudojimo.' : 'MB Kanapis is not liable for any losses arising from the use of this website content.'}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .static-page {
+    padding: 4rem 0;
+  }
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  h1 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 2rem;
+    text-transform: none;
+  }
+  .content h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 36px;
+    color: #000000;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    text-transform: none;
+  }
+  .content p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+    margin-bottom: 1rem;
+    max-width: 800px;
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const locale = Astro.currentLocale || 'en';
+const isLt = locale === 'lt';
+---
+
+<BaseLayout 
+  title={isLt ? 'Apie mus' : 'About Us'} 
+  description={isLt ? 'Sužinokite daugiau apie MB Kanapis' : 'Learn more about MB Kanapis'} 
+  locale={locale}
+>
+  <main>
+    <section class="about-page">
+      <div class="about-container">
+        <div class="about-header">
+          <h1>{isLt ? 'Apie mus' : 'About Us'}</h1>
+          <p class="about-subtitle">{isLt ? 'Kodėl verta rinktis mus?' : 'Why choose us?'}</p>
+        </div>
+
+        <div class="about-content">
+          <div class="about-text">
+            <h2>{isLt ? 'Mūsų istorija' : 'Our History'}</h2>
+            <p>{isLt ? 'MB Kanapis yra profesionalūs statybinės medžiagos sprendimų tiekėjai, turintys daugiau nei 10 metų patirtį rinkoje. Mes specializuojamės stogų, tvorų, pergolų ir namų dekoracijų prekyboje.' : 'MB Kanapis is a professional building materials solutions provider with over 10 years of experience in the market. We specialize in roofing, fencing, pergolas, and home decor.'}</p>
+            <p>{isLt ? 'Mūsų misija - teikti aukščiausios kokybės produktus ir profesionalias paslaugas kiekvienam klientui. Mes dirbame su geriausiais tiekėjais Europoje, kad galėtume pasiūlyti konkurencingas kainas ir greitą pristatymą.' : 'Our mission is to provide the highest quality products and professional services to every client. We work with the best suppliers in Europe to offer competitive prices and fast delivery.'}</p>
+          </div>
+
+          <div class="about-features">
+            <div class="feature-card">
+              <div class="feature-icon">🏠</div>
+              <h3>{isLt ? 'Kokybiški produktai' : 'Quality Products'}</h3>
+              <p>{isLt ? 'Mes naudojame tik patikrintus ir kokybiškus medžiagas.' : 'We use only proven and quality materials.'}</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">⚡</div>
+              <h3>{isLt ? 'Greitas pristatymas' : 'Fast Delivery'}</h3>
+              <p>{isLt ? 'Užsakymai pristatomi per 2-3 darbo dienas.' : 'Orders are delivered within 2-3 business days.'}</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🛡️</div>
+              <h3>{isLt ? 'Garantija' : 'Warranty'}</h3>
+              <p>{isLt ? 'Visi mūsų produktai turi oficialią garantiją.' : 'All our products come with an official warranty.'}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding: 4rem 0;
+  }
+
+  .about-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+
+  .about-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .about-header h1 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 1rem;
+    text-transform: none;
+  }
+
+  .about-subtitle {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .about-content {
+    display: grid;
+    gap: 4rem;
+  }
+
+  .about-text h2 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 40px;
+    color: #000000;
+    margin-bottom: 1.5rem;
+    text-transform: none;
+  }
+
+  .about-text p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+    margin-bottom: 1rem;
+    max-width: 800px;
+  }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background: #ffffff;
+    border: 1px solid #959595;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: #000000;
+    margin-bottom: 0.75rem;
+    text-transform: none;
+  }
+
+  .feature-card p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: #000000;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .about-container {
+      padding: 0 1.5rem;
+    }
+    .about-features {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

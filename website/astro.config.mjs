@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://kanapis.example.com',
+  site: 'https://www.kanapis.com',
   i18n: {
     defaultLocale: 'lt',
     locales: ['lt', 'en'],
