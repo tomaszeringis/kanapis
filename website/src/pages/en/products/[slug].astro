@@ -1,24 +1,26 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Configurator from '../../../components/Configurator.astro';
+import ProductGallery from '../../../components/ProductGallery.astro';
+import ProductSpecs from '../../../components/ProductSpecs.astro';
+import { safeClientFetch } from '../../../lib/sanity';
 import { getProductBySlug } from '../../../lib/queries';
 import { urlFor } from '../../../lib/sanity';
 import type { Locale } from '../../../lib/locales';
 
 export async function getStaticPaths() {
-  const { createSanityClient } = await import('../../../lib/sanity');
-  const client = createSanityClient();
   const query = `*[_type == "product" && "en" in translations[].language] {
-    "slug": translations[_type == "translation" && language == "en"][0].slug.current
+    "slug": translations[_type == "translation" && language == "en"][0].slug.current,
+    visualMode
   }`;
-  const products = await client.fetch<{ slug: string }[]>(query);
-  return products.map((product) => ({
+  const products = await safeClientFetch<{ slug: string; visualMode?: string }[]>(query);
+  return (products || []).map((product) => ({
     params: { slug: product.slug },
     props: { locale: 'en' as Locale },
   }));
 }
 
-const { locale } = Astro.props;
+const locale = Astro.currentLocale || 'en';
 const { slug } = Astro.params;
 const product = await getProductBySlug(locale, slug as string);
 
@@ -31,12 +33,16 @@ const config = product.configurationDefaults || {};
 const options = product.configurationOptions || {};
 const productSlug = translation?.slug?.current || slug;
 const heroImageUrl = product.heroImage ? urlFor(product.heroImage).width(1200).url() : undefined;
+const visualMode = product.visualMode || 'gallery';
+const showConfigurator = visualMode === '3d-configurator';
+const showTechnicalSpecs = visualMode === 'technical';
+const specs = product.technicalSpecifications || {};
+const categoryPath = product.category ? `/en/categories/${product.category}` : '/en/products';
 ---
 
-<BaseLayout 
-  title={translation?.title || 'Product'} 
-  description={translation?.shortDescription} 
-  locale={locale}
+<BaseLayout
+  title={translation?.title || 'Product'}
+  description={translation?.shortDescription}
   image={heroImageUrl}
 >
   <head slot="head">
@@ -58,30 +64,67 @@ const heroImageUrl = product.heroImage ? urlFor(product.heroImage).width(1200).u
       })}
     </script>
   </head>
+
   <article class="product-page">
-    <div class="product-header">
-      <h1>{translation?.title}</h1>
-      <p>{translation?.shortDescription}</p>
-    </div>
+    <div class="product-container">
+      <nav class="breadcrumb">
+        <a href="/en/">Home</a>
+        <span>/</span>
+        <a href="/en/products">Products</a>
+        {product.category && (
+          <>
+            <span>/</span>
+            <a href={categoryPath}>{product.category}</a>
+          </>
+        )}
+        <span>/</span>
+        <span class="current">{translation?.title}</span>
+      </nav>
 
-    {product.heroImage && (
-      <div class="product-hero-image">
-        <img
-          src={urlFor(product.heroImage).width(1200).url()}
-          alt={product.heroImage.alt || translation?.title || ''}
-        />
+      <div class="product-header">
+        <h1>{translation?.title}</h1>
+        <p>{translation?.shortDescription}</p>
       </div>
-    )}
 
-    <div class="product-content">
-      <div class="configurator-wrapper">
-        <Configurator
-          productId={product.productId}
-          modelId={product.modelId}
-          displayName={translation?.title || product._id}
-          config={config}
-          options={options}
-        />
+      <div class="product-main">
+        <ProductGallery heroImage={product.heroImage} gallery={product.gallery} title={translation?.title} />
+
+        <div class="product-sidebar">
+          {showConfigurator && (
+            <div class="configurator-wrapper">
+              <Configurator
+                productId={product.productId}
+                modelId={product.modelId}
+                displayName={translation?.title || product._id}
+                config={config}
+                options={options}
+              />
+            </div>
+          )}
+
+          {showTechnicalSpecs && Object.keys(specs).length > 0 && (
+            <ProductSpecs specs={specs} locale={locale} />
+          )}
+
+          {product.variants && product.variants.length > 0 && (
+            <div class="product-variants">
+              <h3>Available Variants</h3>
+              <ul>
+                {product.variants.map(v => (
+                  <li>
+                    <span class="variant-name">{v.name || v.sku || 'Variant'}</span>
+                    {v.inStock !== undefined && <span class="variant-stock">{v.inStock ? 'In stock' : 'Out of stock'}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="quote-cta">
+            <a href="/en/contact" class="btn btn-primary">Request a Quote</a>
+            <p class="quote-hint">Contact us for pricing and custom requirements</p>
+          </div>
+        </div>
       </div>
 
       {translation?.description && (
@@ -96,64 +139,173 @@ const heroImageUrl = product.heroImage ? urlFor(product.heroImage).width(1200).u
 
 <style>
   .product-page {
+    background: #ffffff;
+    padding-bottom: 4rem;
+  }
+  .product-container {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: 0 56px;
   }
-
+  .breadcrumb {
+    padding: 1.5rem 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: #666666;
+  }
+  .breadcrumb a {
+    color: #666666;
+    text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    color: #000000;
+  }
+  .breadcrumb span {
+    margin: 0 0.5rem;
+  }
+  .breadcrumb .current {
+    color: #000000;
+  }
   .product-header {
-    margin-bottom: 2.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid #E8E6E6;
+    margin-bottom: 2rem;
   }
-
   .product-header h1 {
     font-family: var(--font-heading);
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: var(--color-text, #000000);
+    margin-bottom: 1rem;
+    text-transform: none;
+    letter-spacing: normal;
   }
-
   .product-header p {
     font-family: var(--font-body);
-    font-size: 1.125rem;
-    color: var(--color-text);
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 22.5px;
+    color: var(--color-text, #000000);
+    max-width: 800px;
   }
-
-  .product-hero-image {
-    margin-bottom: 2.5rem;
-    border-radius: 0.5rem;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-  }
-
-  .product-hero-image img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .product-content {
+  .product-main {
     display: grid;
-    gap: 2.5rem;
+    grid-template-columns: 1fr 355px;
+    gap: 3rem;
+    margin-bottom: 4rem;
   }
-
+  .product-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
   .configurator-wrapper {
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
+    border: 1px solid var(--color-border, #959595);
+    border-radius: 8px;
     min-height: 600px;
-    background: var(--color-bg-light);
+    background: #F0F0F0;
+    position: relative;
+    overflow: hidden;
   }
-
-  .product-description {
-    font-family: var(--font-body);
-    line-height: 1.8;
-    color: var(--color-text);
+  .product-variants {
+    border: 1px solid var(--color-border, #959595);
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #ffffff;
   }
-
-  .product-description p {
+  .product-variants h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--color-text, #000000);
     margin-bottom: 1rem;
+    text-transform: none;
+  }
+  .product-variants ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .product-variants li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #E8E6E6;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: var(--color-text, #000000);
+  }
+  .product-variants li:last-child {
+    border-bottom: none;
+  }
+  .variant-name {
+    font-weight: 400;
+  }
+  .variant-stock {
+    font-size: 13px;
+    color: #666666;
+  }
+  .quote-cta {
+    border: 1px solid var(--color-border, #959595);
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #f9f9f9;
+    text-align: center;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--color-accent, #FBB615);
+    color: #000000;
+  }
+  .btn-primary:hover {
+    background: #e0a500;
+  }
+  .quote-hint {
+    margin-top: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: #666666;
+  }
+  .product-description {
+    margin-bottom: 4rem;
+  }
+  .product-description h2 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: var(--color-text, #000000);
+    margin-bottom: 2rem;
+    text-transform: none;
+  }
+  .product-description p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: var(--color-text, #000000);
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 1024px) {
+    .product-main {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 768px) {
+    .product-container {
+      padding: 0 1.5rem;
+    }
   }
 </style>

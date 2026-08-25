@@ -1,0 +1,92 @@
+---
+import type { Locale } from "@lib/locales";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale || Astro.currentLocale || 'lt';
+const isLt = locale === 'lt';
+
+const labels = {
+  tag: isLt ? 'Patarėjas' : 'Advisor',
+  title: isLt ? 'Nesate ką pasirinkti?' : 'Not sure what to choose?',
+  subtitle: isLt
+    ? 'Atsakykite į kelis klausimus ir mes padėsime rasti tinkamą produktą'
+    : 'Answer a few questions and we will help you find the right product',
+  cta: isLt ? 'Pradėti patarėją' : 'Start Advisor',
+};
+
+const categories = [
+  { slug: 'stogai', name: isLt ? 'Stogai' : 'Roofing' },
+  { slug: 'tvora', name: isLt ? 'Tvora' : 'Fencing' },
+  { slug: 'pergolos', name: isLt ? 'Pergolos' : 'Pergolas' },
+];
+---
+
+<section class="advisor-section">
+  <div class="section-container">
+    <div class="advisor-content">
+      <span class="section-tag">{labels.tag}</span>
+      <h2 class="section-title">{labels.title}</h2>
+      <p class="advisor-subtitle">{labels.subtitle}</p>
+      <div class="advisor-categories">
+        {categories.map((cat) => (
+          <a
+            href={`/${isLt ? 'lt/konfiguruoti' : 'en/configure'}/${cat.slug}`}
+            class="advisor-category-btn"
+          >
+            {cat.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .advisor-section {
+    background: var(--color-background);
+  }
+
+  .advisor-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .advisor-subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--px-40);
+  }
+
+  .advisor-categories {
+    display: flex;
+    gap: var(--px-16);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .advisor-category-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--px-16) var(--px-32);
+    background: var(--color-white);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: all var(--transition-short);
+  }
+
+  .advisor-category-btn:hover {
+    background: var(--color-accent);
+    color: #000;
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+</style>

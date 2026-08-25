@@ -23,5 +23,7 @@ export const siteSettingsTranslation = defineType({
     defineField({ name: 'language', type: 'string', title: 'Language', options: { list: ['lt', 'en'] } }),
     defineField({ name: 'siteName', type: 'string', title: 'Site Name' }),
     defineField({ name: 'tagline', type: 'string', title: 'Tagline' }),
+    defineField({ name: 'servicesContent', type: 'array', title: 'Services Content', of: [{ type: 'block' }] }),
+    defineField({ name: 'windowsDoorsContent', type: 'array', title: 'Windows & Doors Content', of: [{ type: 'block' }] }),
   ],
 });

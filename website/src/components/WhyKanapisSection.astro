@@ -1,0 +1,114 @@
+---
+import type { Locale } from "@lib/locales";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale || Astro.currentLocale || 'lt';
+const isLt = locale === 'lt';
+
+const labels = {
+  tag: isLt ? 'Kodėl mes' : 'Why Us',
+  title: isLt ? 'Kodėl rinkitės MB Kanapis?' : 'Why choose MB Kanapis?',
+  features: [
+    {
+      title: isLt ? ' Kokybiškos medžiagos' : 'Quality Materials',
+      description: isLt
+        ? 'Tik patikrintų tiekėjų produktai'
+        : 'Only verified supplier products',
+    },
+    {
+      title: isLt ? '3D Konfigūratorius' : '3D Configurator',
+      description: isLt
+        ? 'Matykite savo produktą prieš perkant'
+        : 'See your product before buying',
+    },
+    {
+      title: isLt ? 'Profesionali konsultacija' : 'Professional Consultation',
+      description: isLt
+        ? 'Mūsų ekspertai padės pasirinkti'
+        : 'Our experts will help you choose',
+    },
+    {
+      title: isLt ? 'Greitas pristatymas' : 'Fast Delivery',
+      description: isLt
+        ? 'Pristatome per 2-5 darbo dienas'
+        : 'Delivered within 2-5 business days',
+    },
+  ],
+};
+---
+
+<section class="why-kanapis-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">{labels.tag}</span>
+      <h2 class="section-title">{labels.title}</h2>
+    </div>
+    <div class="features-grid">
+      {labels.features.map((feature) => (
+        <div class="feature-card">
+          <div class="feature-icon">✓</div>
+          <h3 class="feature-title">{feature.title}</h3>
+          <p class="feature-description">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-kanapis-section {
+    background: var(--color-white);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--px-64);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--px-32);
+  }
+
+  .feature-card {
+    padding: var(--px-32);
+    background: var(--color-background);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .feature-icon {
+    width: var(--px-40);
+    height: var(--px-40);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xl);
+    color: #000;
+    margin-bottom: var(--px-16);
+  }
+
+  .feature-title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--px-8);
+  }
+
+  .feature-description {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  @media screen and (max-width: 64rem) {
+    .features-grid {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getProducts } from '../../../lib/queries';
+import { urlFor } from '../../../lib/sanity';
+
+const locale = Astro.currentLocale || 'en';
+const products = await getProducts(locale);
+const fencing = products.filter(p => p.category === 'fencing');
+---
+
+<BaseLayout
+  title="Fencing"
+  description="Fencing – Kanapis products"
+>
+  <main>
+    <section class="category-page">
+      <div class="container">
+        <h1>Fencing</h1>
+        <p class="category-count">{fencing.length} products</p>
+        <div class="advisor-cta">
+          <h2>Help me choose</h2>
+          <p>Not sure which product is right for you?</p>
+          <a href="/en/configure/fencing" class="btn btn-primary">Find the right product</a>
+        </div>
+        <div class="product-grid">
+          {fencing.map(product => {
+            const translation = product.translations[0];
+            const heroImageUrl = product.heroImage ? urlFor(product.heroImage).width(600).url() : undefined;
+            return (
+              <a href={`/en/products/${translation?.slug?.current || product.productId}/`} class="product-card">
+                {heroImageUrl && (
+                  <div class="product-card-image">
+                    <img src={heroImageUrl} alt={translation?.title || ''} />
+                  </div>
+                )}
+                <div class="product-card-body">
+                  <h3>{translation?.title}</h3>
+                  <p>{translation?.shortDescription}</p>
+                  <span class="visual-mode-badge">Gallery</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .category-page {
+    padding: 4rem 0;
+  }
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  h1 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #000000;
+    margin-bottom: 0.5rem;
+    text-transform: none;
+  }
+  .category-count {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: #666666;
+    margin-bottom: 3rem;
+  }
+  .advisor-cta {
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-bottom: 2rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #959595);
+    border-radius: 8px;
+  }
+  .advisor-cta h2 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: #000000;
+    margin-bottom: 0.75rem;
+  }
+  .advisor-cta p {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: #666666;
+    margin-bottom: 1.5rem;
+  }
+  .advisor-cta .btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .advisor-cta .btn-primary {
+    background: var(--color-accent, #FBB615);
+    color: #000000;
+  }
+  .advisor-cta .btn-primary:hover {
+    background: #e0a500;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .product-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #959595;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #ffffff;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  }
+  .product-card-image {
+    border-bottom: 1px solid #959595;
+  }
+  .product-card-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .product-card-body {
+    padding: 1rem;
+  }
+  .product-card-body h3 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 400;
+    color: #000000;
+    margin-bottom: 0.5rem;
+    text-transform: none;
+  }
+  .product-card-body p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .visual-mode-badge {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 12px;
+    background: #f0f0f0;
+    border: 1px solid #959595;
+    border-radius: 4px;
+    color: #000000;
+  }
+  @media (max-width: 1024px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 1.5rem;
+    }
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

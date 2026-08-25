@@ -1,0 +1,36 @@
+---
+import type { Product } from '../../lib/queries';
+import type { Locale } from '../../lib/locales';
+import ProductCard from './ProductCard.astro';
+
+interface Props {
+  products: Product[];
+  locale: Locale;
+}
+
+const { products, locale } = Astro.props;
+---
+
+<div class="product-grid">
+  {products.map(product => (
+    <ProductCard product={product} locale={locale} />
+  ))}
+</div>
+
+<style>
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  @media (max-width: 1024px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

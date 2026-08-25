@@ -1,117 +1,373 @@
 ---
-import { LOCALES, LOCALE_LABELS, localePath, type Locale } from '../lib/locales';
+import { LOCALES, LOCALE_LABELS, localePath, type Locale } from "@lib/locales";
 
 interface Props {
-  currentLocale: Locale;
-  currentPath: string;
+  currentLocale?: Locale;
+  currentPath?: string;
 }
 
-const { currentLocale, currentPath } = Astro.props;
+const currentLocale = Astro.props.currentLocale || Astro.currentLocale || 'lt';
+const currentPath = Astro.props.currentPath || Astro.url?.pathname || '/';
 
-const navItems = {
+const navItems: Record<Locale, { text: string; href: string }[]> = {
   lt: [
     { text: 'Asortimentas', href: '/lt/parduotuvė' },
-    { text: 'Stogai ir stogo detalės', href: '/lt/kategorijos/statybinės-medžiagos' },
-    { text: 'Durys ir langai', href: '/lt/paslaugos' },
+    { text: 'Stogai', href: '/lt/kategorijos/stogai' },
+    { text: 'Tvora', href: '/lt/kategorijos/tvora' },
+    { text: 'Pergolos', href: '/lt/kategorijos/pergolos' },
     { text: 'Paslaugos', href: '/lt/paslaugos' },
     { text: 'Kontaktai', href: '/lt/kontaktai' },
   ],
   en: [
     { text: 'Assortment', href: '/en/shop' },
-    { text: 'Roofs and roof details', href: '/en/categories/building-materials' },
-    { text: 'Doors and windows', href: '/en/services' },
+    { text: 'Roofing', href: '/en/categories/roofing' },
+    { text: 'Fencing', href: '/en/categories/fencing' },
+    { text: 'Pergolas', href: '/en/categories/pergolas' },
     { text: 'Services', href: '/en/services' },
-    { text: 'Contact us', href: '/en/contact' },
-  ]
+    { text: 'Contact', href: '/en/contact' },
+  ],
 };
 
+const items = navItems[currentLocale] || navItems.lt;
 const isLt = currentLocale === 'lt';
-const items = isLt ? navItems.lt : navItems.en;
 ---
 
-<header class="site-header">
-  <div class="header-container">
-    <a href={localePath(currentLocale, 'home')} class="logo">
-      <span class="logo-text">MB Kanapis</span>
-    </a>
-    <nav class="main-nav">
-      {items.map((item) => (
-        <a href={item.href} class="nav-link">
-          {item.text}
-        </a>
-      ))}
+<header id="header" class="header">
+    <div class="mobile-overlay"></div>
+    <nav
+        class="section-container nav-container"
+        role="navigation"
+        aria-label="Main navigation"
+    >
+        <div class="logo-container">
+            <a href={localePath(currentLocale as Locale, 'home')} class="logo" aria-label="MB Kanapis home">
+                MB Kanapis
+            </a>
+        </div>
+
+        <div class="nav-content">
+            <ul class="nav-menu">
+                {items.map((item) => (
+                    <li class="nav-item">
+                        <a href={item.href} class="nav-link">{item.text}</a>
+                    </li>
+                ))}
+            </ul>
+
+            <div class="nav-language-switcher">
+                {LOCALES.map((locale) => (
+                    <a
+                        href={`/${locale === 'lt' ? '' : locale}`}
+                        class:list={['lang-link', { active: locale === currentLocale }]}
+                    >
+                        {LOCALE_LABELS[locale]}
+                    </a>
+                ))}
+            </div>
+        </div>
+
+        <button
+            class="hamburger"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+        >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
     </nav>
-  </div>
 </header>
 
+<div id="trigger" class="trigger"></div>
+
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    width: 100%;
-    background: #ffffff;
-    border-bottom: 1px solid transparent;
-  }
-
-  .header-container {
-    max-width: 1328px;
-    margin: 0 auto;
-    padding: 0 56px;
-    height: 74px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .logo {
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-  }
-
-  .logo-text {
-    font-family: 'oswald-medium', 'Oswald', sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 22.4px;
-    color: #000000;
-    text-transform: uppercase;
-    letter-spacing: normal;
-  }
-
-  .main-nav {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .nav-link {
-    font-family: 'montserrat', 'Montserrat', sans-serif;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 22.5px;
-    color: #0000EE;
-    text-decoration: none;
-    padding: 0;
-    transition: color 0.2s ease;
-    white-space: nowrap;
-  }
-
-  .nav-link:hover {
-    color: #000000;
-    text-decoration: underline;
-  }
-
-  @media (max-width: 768px) {
-    .header-container {
-      padding: 0 1.5rem;
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--h-menu-bar, 5.313rem);
+        display: flex;
+        padding-inline: var(--px-32);
+        z-index: var(--z-max, 1000);
+        transition: all var(--transition-short);
+        background: var(--color-white, #fff);
+        border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.183));
     }
-    .main-nav {
-      gap: 1rem;
+
+    .nav-container {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: var(--text-base);
+        font-weight: 500;
     }
-    .nav-link {
-      font-size: 14px;
+
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: var(--px-28);
+        height: var(--px-18);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: var(--z-max, 1000);
     }
-  }
+
+    .hamburger-line {
+        display: block;
+        width: 100%;
+        height: var(--px-2);
+        background-color: currentColor;
+        transition: transform var(--transition-medium);
+    }
+
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav-item {
+        margin-inline: var(--px-16);
+    }
+
+    .nav-link:not(.mobile-cta) {
+        display: flex;
+        opacity: 0.65;
+        transition: all var(--transition-short);
+        text-decoration: none;
+        color: var(--color-text-primary, #010101);
+        font-family: var(--font-body, 'Montserrat', sans-serif);
+    }
+
+    .nav-link:active {
+        opacity: 1;
+        transform: scale(0.98);
+    }
+
+    .logo {
+        font-family: var(--font-heading, 'Oswald', sans-serif);
+        font-size: var(--text-xl);
+        font-weight: 400;
+        color: var(--color-text-primary, #010101);
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .scrolled {
+        height: var(--h-menu-bar-scrolled, 4.063rem) !important;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: var(--shadow-header);
+    }
+
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--color-overlay, rgba(0, 0, 0, 0.5));
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: var(--z-50);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .trigger {
+        height: 1px;
+    }
+
+    .nav-language-switcher {
+        display: flex;
+        gap: 0.5rem;
+        margin-left: var(--px-24);
+    }
+
+    .lang-link {
+        font-family: var(--font-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif);
+        text-decoration: none;
+        color: var(--color-text-primary, #010101);
+        font-size: 0.875rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        border: 1px solid var(--color-border, rgba(0, 0, 0, 0.183));
+        transition: all 0.2s ease;
+    }
+
+    .lang-link:hover {
+        background: var(--color-background, #f1f1f1);
+        text-decoration: none;
+    }
+
+    .lang-link.active {
+        background: var(--color-text-primary, #010101);
+        color: var(--color-white, #fff);
+        border-color: var(--color-text-primary, #010101);
+        font-weight: 600;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .nav-link:hover {
+            opacity: 1;
+        }
+    }
+
+    @media screen and (max-width: 64rem) {
+        .header {
+            padding-inline: var(--px-16);
+        }
+
+        .hamburger {
+            display: flex;
+        }
+
+        .nav-content {
+            z-index: var(--z-999);
+            position: fixed;
+            top: 0;
+            right: -100%;
+            height: 100vh;
+            width: 100%;
+            max-width: 18.75rem;
+            background: white;
+            flex-direction: column;
+            padding: calc(var(--h-menu-bar, 5.313rem) + 2rem) var(--px-16) var(--px-32);
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            justify-content: flex-start;
+        }
+
+        .nav-content.active {
+            right: 0;
+        }
+
+        .nav-menu {
+            flex-direction: column;
+            gap: var(--px-20);
+            margin-bottom: var(--px-40);
+            justify-content: flex-start;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link:not(.mobile-cta) {
+            font-size: var(--text-2xl);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(0.438rem) rotate(45deg);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-0.563rem) rotate(-45deg);
+        }
+
+        .nav-language-switcher {
+            margin-left: 0;
+            margin-top: var(--px-20);
+        }
+    }
 </style>
+
+<script>
+    function observeHeader() {
+        const trigger = document.getElementById("trigger");
+        const header = document.getElementById("header");
+
+        if (!trigger || !header) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                header.classList.toggle("scrolled", !entry.isIntersecting);
+            },
+            { threshold: 0 },
+        );
+
+        observer.observe(trigger);
+
+        return () => observer.disconnect();
+    }
+
+    function initMobileMenu() {
+        const hamburger = document.querySelector(".hamburger");
+        const navContent = document.querySelector(".nav-content");
+        const overlay = document.querySelector(".mobile-overlay");
+
+        if (!hamburger || !navContent || !overlay) return;
+
+        function closeMenu() {
+            hamburger?.classList.remove("active");
+            navContent?.classList.remove("active");
+            overlay?.classList.remove("active");
+            hamburger?.setAttribute("aria-expanded", "false");
+            document.body.classList.remove("no-scroll");
+        }
+
+        function openMenu() {
+            hamburger?.classList.add("active");
+            navContent?.classList.add("active");
+            overlay?.classList.add("active");
+            hamburger?.setAttribute("aria-expanded", "true");
+            document.body.classList.add("no-scroll");
+        }
+
+        const toggleMenu = () => {
+            hamburger.classList.contains("active") ? closeMenu() : openMenu();
+        };
+
+        const handleEscape = (e: KeyboardEvent) => {
+            if (e.key === "Escape" && hamburger.classList.contains("active")) {
+                closeMenu();
+            }
+        };
+
+        navContent.addEventListener("click", (e) => {
+            const target = e.target as HTMLElement;
+            if (target.classList.contains("nav-link")) {
+                closeMenu();
+            }
+        });
+
+        hamburger.addEventListener("click", toggleMenu);
+        overlay.addEventListener("click", closeMenu);
+        document.addEventListener("keydown", handleEscape);
+
+        return () => {
+            hamburger.removeEventListener("click", toggleMenu);
+            navContent.removeEventListener("click", closeMenu);
+            overlay.removeEventListener("click", closeMenu);
+            document.removeEventListener("keydown", handleEscape);
+        };
+    }
+
+    let headerCleanup = observeHeader();
+    let menuCleanup = initMobileMenu();
+
+    document.addEventListener("astro:after-swap", () => {
+        if (headerCleanup) headerCleanup();
+        if (menuCleanup) menuCleanup();
+        headerCleanup = observeHeader();
+        menuCleanup = initMobileMenu();
+    });
+</script>

@@ -1,309 +1,133 @@
 ---
-import { LOCALES, LOCALE_LABELS, type Locale } from '../lib/locales';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import SiteName from '../components/SiteName.astro';
+import "@styles/_variables.css";
+import "@styles/_reset.css";
+import "@styles/global.css";
 
-interface Props {
-  title: string;
-  description?: string;
-  image?: string;
-  locale: Locale;
-}
+import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
 
-const { title, description, image, locale } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+
+const {
+    companyName = 'MB Kanapis',
+    legalName = 'MB Kanapis',
+    title = 'MB Kanapis',
+    description = 'Stogai, tvoros, pergolos ir kitos statybinės medžiagos',
+    canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
+    ogImage = '/og-image.webp',
+    twitterHandle = '@MBKanapis',
+} = Astro.props;
+
+const socialImageURL = new URL(
+    ogImage ?? '/og-image.webp',
+    Astro.url.origin,
+).href;
+
+const schemaData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${title}`,
+    url: `${canonicalURL}`,
+    description: `${description}`,
+    isPartOf: {
+        "@type": "WebSite",
+        name: `${companyName}`,
+        url: `${canonicalURL}`,
+        publisher: {
+            "@type": "Organization",
+            name: `${companyName}`,
+            legalName: legalName,
+            url: `${canonicalURL}`,
+            "@id": `${canonicalURL}`,
+        },
+    },
+};
 ---
 
-<html lang={locale}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-    {image && <meta property="og:image" content={image} />}
-    <link rel="canonical" href={canonical} />
-    {import.meta.env.PUBLIC_STAGING === 'true' && <meta name="robots" content="noindex, nofollow" />}
-    <slot name="head" />
-  <link rel="preconnect" href="/fonts/" />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/oswald-medium.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-regular.woff2" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <Header currentLocale={locale} currentPath={Astro.url.pathname} />
-    <main>
-      <slot />
-    </main>
-    <Footer />
-  </body>
+<!doctype html>
+<html lang={`${Astro.currentLocale ?? 'lt'}`}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="canonical" href={canonicalURL} />
+
+        <!-- Preload fonts -->
+        <Font cssVariable="--font-heading" />
+        <Font cssVariable="--font-body" />
+
+        <meta name="generator" content={Astro.generator} />
+
+        <ClientRouter />
+
+        <!-- General Meta Tags -->
+        <title>{title}</title>
+        <meta name="title" content={title} />
+        <meta name="description" content={description} />
+        <meta name="author" content={legalName} />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={socialImageURL} />
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content={canonicalURL} />
+        <meta property="twitter:title" content={title} />
+        <meta property="twitter:description" content={description} />
+        <meta property="twitter:image" content={socialImageURL} />
+        {twitterHandle && (
+            <meta property="twitter:creator" content={twitterHandle} />
+        )}
+
+        <!-- Google JSON-LD Structured data -->
+        <script
+            type="application/ld+json"
+            set:html={JSON.stringify(schemaData)}
+        />
+
+        {googleSiteVerification && (
+            <meta
+                name="google-site-verification"
+                content={googleSiteVerification}
+            />
+        )}
+
+        <slot name="head" />
+    </head>
+    <body>
+        <a href="#main" class="skip-link">Skip to content</a>
+
+        <Header />
+        <main id="main" tabindex="-1">
+            <slot />
+        </main>
+        <Footer />
+    </body>
 </html>
 
-<style is:global>
-  :root {
-    --color-bg: #ffffff;
-    --color-text: #000000;
-    --color-white: #ffffff;
-    --color-accent: #FBB615;
-    --color-link: #0000EE;
-    --color-button-dark: #000000;
-    --color-button-blue: #0046AD;
-    --color-input-bg: #F0F0F0;
-    --color-border: #959595;
-    --color-bg-light: #E8E6E6;
-    --color-slate-blue: #4B64AD;
-    --font-heading: 'oswald-medium', 'Oswald', sans-serif;
-    --font-body: 'montserrat', 'Montserrat', sans-serif;
-    --font-ui: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --max-width: 1328px;
-    --header-height: 74px;
-    --section-gap: 3px;
-  }
-
-  @font-face {
-    font-family: 'oswald-medium';
-    src: url('/fonts/oswald-medium.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'montserrat';
-    src: url('/fonts/montserrat-regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 22.5px;
-    color: var(--color-text);
-    background: var(--color-bg);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    font-size: 40px;
-    font-weight: 400;
-    line-height: 48px;
-    letter-spacing: normal;
-    color: var(--color-text);
-    text-transform: none;
-  }
-
-  p, span, div {
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 22.5px;
-    color: var(--color-text);
-  }
-
-  a {
-    color: var(--color-link);
-    text-decoration: none;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
-
-  /* Button interaction baseline */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 32px;
-    background: #000000;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 4px;
-    font-family: 'montserrat', 'Montserrat', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 22.5px;
-    cursor: pointer;
-    border: none;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  }
-
-  .btn-primary:hover {
-    background: #FBB615;
-    color: #000000;
-    transform: translateY(-2px);
-  }
-
-  .btn-primary:active {
-    transform: translateY(0);
-    background: #000000;
-    color: #ffffff;
-  }
-
-  .btn-primary:focus-visible {
-    outline: 2px solid #000000;
-    outline-offset: 2px;
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 28px;
-    background: transparent;
-    color: #000000;
-    text-decoration: none;
-    border-radius: 4px;
-    font-family: 'montserrat', 'Montserrat', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 22.5px;
-    cursor: pointer;
-    border: 2px solid #000000;
-    transition: all 0.2s ease;
-  }
-
-  .btn-secondary:hover {
-    background: #000000;
-    color: #ffffff;
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary:active {
-    transform: translateY(0);
-    background: #000000;
-    color: #ffffff;
-  }
-
-  .btn-secondary:focus-visible {
-    outline: 2px solid #000000;
-    outline-offset: 2px;
-  }
-
-  /* Wix-measured animation recipes */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: reveal 1000ms cubic-bezier(0.445, 0.05, 0.55, 0.95) forwards;
-  }
-
-  .fade-in {
-    opacity: 0;
-    animation: fadeIn 500ms ease forwards;
-  }
-
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
+<style>
+    .skip-link {
+        position: absolute;
+        top: var(--px-10);
+        left: var(--px-8);
+        transform: translateY(-200%);
+        padding: var(--px-12) var(--px-16);
+        border-radius: var(--px-6);
+        color: white;
+        background: #000;
+        z-index: 1001;
+        opacity: 0;
+        transition: opacity var(--transition-short);
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+
+    .skip-link:focus-visible {
+        opacity: 1;
+        transform: translateY(0);
     }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal, .fade-in {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  .site-header {
-    height: var(--header-height);
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg);
-  }
-
-  .nav-container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 56px;
-    height: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .logo {
-    font-family: var(--font-heading);
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--color-text);
-    text-decoration: none;
-    line-height: 22.4px;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-  }
-
-  .language-switcher {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .lang-link {
-    font-family: var(--font-ui);
-    text-decoration: none;
-    color: var(--color-text);
-    font-size: 0.875rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
-    border: 1px solid var(--color-border);
-    transition: all 0.2s ease;
-  }
-
-  .lang-link:hover {
-    background: var(--color-bg-light);
-    text-decoration: none;
-  }
-
-  .lang-link.active {
-    background: var(--color-text);
-    color: var(--color-white);
-    border-color: var(--color-text);
-    font-weight: 600;
-  }
-
-  .site-footer {
-    border-top: 1px solid var(--color-border);
-    padding: 2rem 0;
-    margin-top: 4rem;
-    background: var(--color-bg-light);
-  }
-
-  .footer-container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 56px;
-    text-align: center;
-    color: var(--color-text);
-    font-size: 0.875rem;
-    font-family: var(--font-ui);
-  }
 </style>

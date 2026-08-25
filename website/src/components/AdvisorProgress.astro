@@ -1,0 +1,49 @@
+---
+import type { Locale } from '../../lib/locales';
+
+interface Props {
+  currentStep: number;
+  totalSteps: number;
+  locale: Locale;
+}
+
+const { currentStep, totalSteps, locale } = Astro.props;
+
+const progressPercent = Math.round((currentStep / totalSteps) * 100);
+---
+
+<div class="advisor-progress">
+  <div class="progress-bar">
+    <div class="progress-fill" style={`width: ${progressPercent}%`}></div>
+  </div>
+  <span class="progress-text">
+    {currentStep} / {totalSteps}
+  </span>
+</div>
+
+<style>
+  .advisor-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--color-accent, #FBB615);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: #666666;
+    white-space: nowrap;
+  }
+</style>

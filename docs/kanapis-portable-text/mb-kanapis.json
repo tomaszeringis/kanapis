@@ -1,0 +1,33 @@
+{
+  "url": "https://www.kanapis.com/cart-page",
+  "title": "MB Kanapis",
+  "shortDescription": "",
+  "description": [
+    {
+      "_type": "block",
+      "style": "h1",
+      "children": [
+        {
+          "_type": "span",
+          "text": "MY CART"
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "style": "h2",
+      "children": [
+        {
+          "_type": "span",
+          "text": "Order summary"
+        }
+      ]
+    }
+  ],
+  "category": "other",
+  "isProductPage": false,
+  "isServicePage": false,
+  "technicalSpecifications": null,
+  "relatedProducts": [],
+  "locale": "lt"
+}

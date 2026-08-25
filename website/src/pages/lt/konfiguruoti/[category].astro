@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Advisor from '../../../components/Advisor.astro';
+import { safeClientFetch } from '../../../lib/sanity';
+import { getAdvisorFlow } from '../../../lib/queries';
+import type { Locale } from '../../../lib/locales';
+
+export async function getStaticPaths() {
+  const flows = await safeClientFetch<{ category: string }[]>(`*[_type == "advisorFlow"] { category }`);
+  const categories = [...new Set((flows || []).map(f => f.category))];
+
+  if (categories.length === 0) {
+    return [
+      { params: { category: 'pergolas' }, props: { locale: 'lt' as Locale } },
+      { params: { category: 'fencing' }, props: { locale: 'lt' as Locale } },
+      { params: { category: 'roofing' }, props: { locale: 'lt' as Locale } },
+    ];
+  }
+
+  return categories.map(cat => ({
+    params: { category: cat },
+    props: { locale: 'lt' as Locale },
+  }));
+}
+
+const locale = Astro.currentLocale || 'lt';
+const { category } = Astro.params;
+
+const flow = await getAdvisorFlow(locale, category as string);
+
+const products = await safeClientFetch<any[]>(
+  `*[_type == "product" && category == $category && "lt" in translations[].language] {
+    _id,
+    productId,
+    visualMode,
+    advisorTags,
+    heroImage,
+    translations[_type == "translation" && language == "lt"] {
+      title,
+      shortDescription,
+      slug
+    }
+  }`,
+  { category }
+) || [];
+
+const translation = flow?.translations?.find((t: any) => t.language === 'lt') || null;
+---
+
+<BaseLayout
+  title={translation?.title || 'Konfigūruoti'}
+  description={translation?.description || 'Raskite tinkamą produktą'}
+>
+  <main>
+    <section class="advisor-page">
+      <Advisor
+        questions={flow?.questions || []}
+        products={products}
+        category={category as string}
+        translations={translation}
+      />
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .advisor-page {
+    padding: 4rem 0;
+    min-height: 60vh;
+  }
+</style>

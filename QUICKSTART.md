@@ -45,6 +45,25 @@ Opens at http://localhost:4321
 
 > The website needs the configurator bundle at `frontend/dist/assets/kanapis-configurator.js`. Run `npm run build:ce` in `frontend/` first, or set `PUBLIC_CONFIGURATOR_URL` in `website/.env` to point at the Vite dev server.
 
+## 3.1. Advisor Audit (read-only)
+
+In a **new terminal**:
+
+```powershell
+$env:PATH = "C:\Program Files\nodejs;" + $env:PATH
+cd C:\Users\tomas\PycharmProjects\PythonProject\studio-kanapis
+node scripts/audit-advisor.js
+```
+
+This loads all `advisorFlow` documents and products from Sanity, calculates every answer combination, and reports:
+- Zero-match combinations
+- Orphan tags (in flows but not products)
+- Unrecommendable products
+- LT/EN flow parity
+- Frontend code pattern checks
+
+Set `SANITY_API_TOKEN` if your dataset requires authentication for read access.
+
 ## 4. Backend (Azure Functions)
 
 In a **new terminal**:

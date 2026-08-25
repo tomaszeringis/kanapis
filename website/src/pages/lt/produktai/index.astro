@@ -1,27 +1,30 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getProducts } from '../../../lib/queries';
+import ProductGrid from '../../../components/ProductGrid.astro';
+import type { Locale } from '../../../lib/locales';
 
 const locale = Astro.currentLocale || 'lt';
-const isLt = locale === 'lt';
+const products = await getProducts(locale);
 ---
 
-<BaseLayout 
-  title={isLt ? 'Produktai' : 'Products'} 
-  description={isLt ? 'Mūsų produktų katalogas' : 'Our product catalog'} 
-  locale={locale}
+<BaseLayout
+  title={locale === 'lt' ? 'Produktai' : 'Products'}
+  description={locale === 'lt' ? 'Mūsų produktų katalogas' : 'Our product catalog'}
 >
   <main>
-    <section class="static-page">
+    <section class="catalog-page">
       <div class="container">
-        <h1>{isLt ? 'Produktai' : 'Products'}</h1>
-        <p>{isLt ? 'Čia bus rodomas mūsų produktų katalogas.' : 'Our product catalog will be shown here.'}</p>
+        <h1>{locale === 'lt' ? 'Produktai' : 'Products'}</h1>
+        <p>{locale === 'lt' ? 'Mūsų produktų katalogas' : 'Our product catalog'}</p>
+        <ProductGrid products={products} locale={locale as Locale} />
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .static-page {
+  .catalog-page {
     padding: 4rem 0;
   }
   .container {
@@ -34,15 +37,19 @@ const isLt = locale === 'lt';
     font-size: 40px;
     font-weight: 400;
     line-height: 48px;
-    color: #000000;
-    margin-bottom: 2rem;
+    color: var(--color-text, #000000);
+    margin-bottom: 0.5rem;
     text-transform: none;
   }
-  p {
+  .container > p {
     font-family: var(--font-body);
     font-size: 15px;
-    line-height: 22.5px;
-    color: #000000;
-    max-width: 800px;
+    color: #666666;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 1.5rem;
+    }
   }
 </style>

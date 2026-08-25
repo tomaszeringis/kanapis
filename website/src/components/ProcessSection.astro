@@ -1,0 +1,121 @@
+---
+import type { Locale } from "@lib/locales";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale || Astro.currentLocale || 'lt';
+const isLt = locale === 'lt';
+
+const labels = {
+  tag: isLt ? 'Kaip tai veikia' : 'How It Works',
+  title: isLt ? 'Paprastas procesas' : 'Simple Process',
+  steps: [
+    {
+      number: '01',
+      title: isLt ? 'Pasirinkite kategoriją' : 'Choose Category',
+      description: isLt
+        ? 'Pasirinkite iš stogų, tvorų ar pergolų'
+        : 'Select from roofing, fencing or pergolas',
+    },
+    {
+      number: '02',
+      title: isLt ? 'Konfigūruokite' : 'Configure',
+      description: isLt
+        ? 'Naudokite 3D konfigūratorių arba atsakykite į patarėjo klausimus'
+        : 'Use our 3D configurator or answer advisor questions',
+    },
+    {
+      number: '03',
+      title: isLt ? 'Gaukite pasiūlymą' : 'Get Quote',
+      description: isLt
+        ? 'Susisiekite su mumis dėl kainos ir pristatymo'
+        : 'Contact us for pricing and delivery',
+    },
+    {
+      number: '04',
+      title: isLt ? 'Užsakykite' : 'Order',
+      description: isLt
+        ? 'Patvirtinkite užsakymą ir gaukite produktą'
+        : 'Confirm your order and receive your product',
+    },
+  ],
+};
+---
+
+<section class="process-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">{labels.tag}</span>
+      <h2 class="section-title">{labels.title}</h2>
+    </div>
+    <div class="process-steps">
+      {labels.steps.map((step) => (
+        <div class="process-step">
+          <span class="step-number">{step.number}</span>
+          <h3 class="step-title">{step.title}</h3>
+          <p class="step-description">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-section {
+    background: var(--color-background);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--px-64);
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--px-32);
+  }
+
+  .process-step {
+    text-align: center;
+    padding: var(--px-24);
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--px-56);
+    height: var(--px-56);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    color: #000;
+    margin-bottom: var(--px-24);
+  }
+
+  .step-title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--px-8);
+  }
+
+  .step-description {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  @media screen and (max-width: 64rem) {
+    .process-steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 42.188rem) {
+    .process-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

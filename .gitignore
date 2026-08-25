@@ -41,3 +41,13 @@ Thumbs.db
 
 # Azure
 *.azurefunctions/
+
+# Tool/agent configs
+.claude/
+.agents/
+
+# Backups
+website-backup/
+
+# Temp scripts
+studio-kanapis/scripts/tmp/

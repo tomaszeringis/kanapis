@@ -1,0 +1,235 @@
+---
+import type { Locale } from '../../lib/locales';
+
+interface Props {
+  locale: Locale;
+  category?: string;
+  productId?: string;
+  productName?: string;
+}
+
+const { locale, category, productId, productName } = Astro.props;
+
+const labels = {
+  name: locale === 'lt' ? 'Vardas' : 'Name',
+  email: locale === 'lt' ? 'El. paštas' : 'Email',
+  phone: locale === 'lt' ? 'Telefonas' : 'Phone',
+  message: locale === 'lt' ? 'Žinutė' : 'Message',
+  submit: locale === 'lt' ? 'Siųsti užklausą' : 'Send Inquiry',
+  success: locale === 'lt' ? 'Ačiū! Jūsų užklausa išsiųsta. Susisieksime su jumis per 24 valandas.' : 'Thank you! Your inquiry has been sent. We will contact you within 24 hours.',
+  error: locale === 'lt' ? 'Klaida siunčiant užklausą. Bandykite dar kartą arba susisiekite telefonu.' : 'Error sending inquiry. Please try again or contact us by phone.',
+  namePlaceholder: locale === 'lt' ? 'Jūsų vardas' : 'Your name',
+  emailPlaceholder: locale === 'lt' ? 'jus@pavyzdys.lt' : 'you@example.com',
+  phonePlaceholder: locale === 'lt' ? '+370 600 00000' : '+1 000 000 0000',
+  messagePlaceholder: locale === 'lt' ? 'Aprašykite savo poreikius...' : 'Describe your requirements...',
+  honeypot: locale === 'lt' ? 'Jūsų vardas (palikite tuščią)' : 'Your name (leave empty)',
+};
+---
+
+<form class="quote-form" id="quote-form" action="/api/contact" method="POST">
+  <input type="hidden" name="category" id="form-category" value={category || ''} />
+  <input type="hidden" name="productId" id="form-product-id" value={productId || ''} />
+  <input type="hidden" name="productName" id="form-product-name" value={productName || ''} />
+  <input type="hidden" name="advisorAnswers" id="form-advisor-answers" value="" />
+  <input type="hidden" name="subject" id="form-subject" value="" />
+
+  <div class="form-honeypot" aria-hidden="true">
+    <label>
+      {labels.honeypot}
+      <input type="text" name="name_hp" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label for="form-name">{labels.name} *</label>
+    <input
+      type="text"
+      id="form-name"
+      name="name"
+      required
+      placeholder={labels.namePlaceholder}
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="form-email">{labels.email} *</label>
+    <input
+      type="email"
+      id="form-email"
+      name="email"
+      required
+      placeholder={labels.emailPlaceholder}
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="form-phone">{labels.phone}</label>
+    <input
+      type="tel"
+      id="form-phone"
+      name="phone"
+      placeholder={labels.phonePlaceholder}
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="form-message">{labels.message} *</label>
+    <textarea
+      id="form-message"
+      name="message"
+      rows="5"
+      required
+      placeholder={labels.messagePlaceholder}
+    ></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">{labels.submit}</button>
+
+  <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></div>
+</form>
+
+<script>
+  const form = document.getElementById('quote-form') as HTMLFormElement;
+  const feedback = document.getElementById('form-feedback') as HTMLDivElement;
+
+  const successMsg = '{labels.success}';
+  const errorMsg = '{labels.error}';
+
+  const params = new URLSearchParams(window.location.search);
+  const urlCategory = params.get('category') || '';
+  const urlProductId = params.get('product') || '';
+  const urlProductName = params.get('productName') || '';
+  const urlAdvisorAnswers = params.get('advisorAnswers') || '';
+
+  const categoryInput = document.getElementById('form-category') as HTMLInputElement;
+  const productIdInput = document.getElementById('form-product-id') as HTMLInputElement;
+  const productNameInput = document.getElementById('form-product-name') as HTMLInputElement;
+  const advisorAnswersInput = document.getElementById('form-advisor-answers') as HTMLInputElement;
+  const subjectInput = document.getElementById('form-subject') as HTMLInputElement;
+
+  if (categoryInput && !categoryInput.value) categoryInput.value = urlCategory;
+  if (productIdInput && !productIdInput.value) productIdInput.value = urlProductId;
+  if (productNameInput && !productNameInput.value) productNameInput.value = urlProductName;
+  if (advisorAnswersInput) advisorAnswersInput.value = urlAdvisorAnswers;
+  if (subjectInput) subjectInput.value = `Quote request — ${urlProductName || urlCategory}`;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="name_hp"]');
+    if (honeypot && honeypot.value) {
+      return;
+    }
+
+    const formData = new FormData(form);
+    const data: Record<string, string> = {};
+    formData.forEach((value, key) => {
+      if (!key.endsWith('_hp')) {
+        data[key] = value as string;
+      }
+    });
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        form.style.display = 'none';
+        feedback.className = 'form-feedback success';
+        feedback.textContent = successMsg;
+      } else {
+        feedback.className = 'form-feedback error';
+        feedback.textContent = errorMsg;
+      }
+    } catch {
+      feedback.className = 'form-feedback error';
+      feedback.textContent = errorMsg;
+    }
+  });
+</script>
+
+<style>
+  .quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .form-honeypot {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .form-group label {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text, #000000);
+  }
+  .form-group input,
+  .form-group textarea {
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 15px;
+    border: 1px solid var(--color-border, #959595);
+    border-radius: 4px;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #000000;
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--color-accent, #FBB615);
+    color: #000000;
+  }
+  .btn-primary:hover {
+    background: #e0a500;
+  }
+  .form-feedback {
+    padding: 1rem;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    display: none;
+  }
+  .form-feedback.success {
+    display: block;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+  }
+  .form-feedback.error {
+    display: block;
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+  }
+</style>

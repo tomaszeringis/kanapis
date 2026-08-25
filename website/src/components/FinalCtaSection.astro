@@ -1,0 +1,65 @@
+---
+import type { Locale } from "@lib/locales";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale || Astro.currentLocale || 'lt';
+const isLt = locale === 'lt';
+
+const labels = {
+  title: isLt ? 'Turite klausimų?' : 'Have questions?',
+  subtitle: isLt
+    ? 'Susisiekite su mumis ir gaukite nemokamą konsultaciją'
+    : 'Contact us and get a free consultation',
+  cta: isLt ? 'Susisiekti' : 'Contact Us',
+};
+---
+
+<section class="final-cta-section">
+  <div class="section-container">
+    <div class="cta-content">
+      <h2 class="cta-title">{labels.title}</h2>
+      <p class="cta-subtitle">{labels.subtitle}</p>
+      <a href={isLt ? '/lt/kontaktai' : '/en/contact'} class="btn btn--primary">
+        {labels.cta}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta-section {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+    text-align: center;
+  }
+
+  .cta-content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-size: clamp(2rem, 3vw + 1rem, 3rem);
+    margin-bottom: var(--px-16);
+    color: #000;
+  }
+
+  .cta-subtitle {
+    font-size: var(--text-lg);
+    color: rgba(0, 0, 0, 0.7);
+    margin-bottom: var(--px-32);
+    opacity: 1;
+  }
+
+  .final-cta-section .btn--primary {
+    background: #000;
+    color: #fff;
+  }
+
+  .final-cta-section .btn--primary:hover {
+    background: var(--color-white);
+    color: #000;
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+import type { Locale } from "@lib/locales";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale || Astro.currentLocale || 'lt';
+const isLt = locale === 'lt';
+
+const labels = {
+  tag: isLt ? 'Kategorijos' : 'Categories',
+  title: isLt ? 'Mūsų produktai' : 'Our Products',
+  subtitle: isLt
+    ? 'Pasirinkite iš mūsų plačios statybinių medžiagų asortimento'
+    : 'Choose from our wide range of building materials',
+  roofing: isLt ? 'Stogai' : 'Roofing',
+  fencing: isLt ? 'Tvora' : 'Fencing',
+  pergolas: isLt ? 'Pergolos' : 'Pergolas',
+  roofingDesc: isLt ? 'Metaliniai stogai ir stogo detalės' : 'Metal roofing and roof details',
+  fencingDesc: isLt ? 'Tvorinės sistemos ir vartai' : 'Fencing systems and gates',
+  pergolasDesc: isLt ? 'Medinės ir metalinės pergolos' : 'Wooden and metal pergolas',
+};
+
+const categories = [
+  {
+    slug: 'stogai',
+    name: labels.roofing,
+    description: labels.roofingDesc,
+    href: isLt ? '/lt/kategorijos/stogai' : '/en/categories/roofing',
+  },
+  {
+    slug: 'tvora',
+    name: labels.fencing,
+    description: labels.fencingDesc,
+    href: isLt ? '/lt/kategorijos/tvora' : '/en/categories/fencing',
+  },
+  {
+    slug: 'pergolos',
+    name: labels.pergolas,
+    description: labels.pergolasDesc,
+    href: isLt ? '/lt/kategorijos/pergolos' : '/en/categories/pergolas',
+  },
+];
+---
+
+<section class="categories-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">{labels.tag}</span>
+      <h2 class="section-title">{labels.title}</h2>
+      <p class="section-subtitle">{labels.subtitle}</p>
+    </div>
+    <div class="categories-grid">
+      {categories.map((cat) => (
+        <a href={cat.href} class="category-card">
+          <div class="category-icon">
+            <span class="category-initial">{cat.name.charAt(0)}</span>
+          </div>
+          <h3 class="category-name">{cat.name}</h3>
+          <p class="category-description">{cat.description}</p>
+          <span class="category-link">
+            {isLt ? 'Peržiūrėti' : 'View'} →
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .categories-section {
+    background: var(--color-white);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--px-64);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--px-32);
+  }
+
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--px-32);
+    background: var(--color-background);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition-short), box-shadow var(--transition-short);
+    border: 1px solid var(--color-border);
+  }
+
+  .category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    text-decoration: none;
+  }
+
+  .category-icon {
+    width: var(--px-64);
+    height: var(--px-64);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--px-24);
+  }
+
+  .category-initial {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    color: #000;
+  }
+
+  .category-name {
+    font-size: var(--text-xl);
+    margin-bottom: var(--px-8);
+  }
+
+  .category-description {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--px-16);
+    flex: 1;
+  }
+
+  .category-link {
+    color: var(--color-link);
+    font-weight: 500;
+  }
+
+  @media screen and (max-width: 64rem) {
+    .categories-grid {
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+</style>

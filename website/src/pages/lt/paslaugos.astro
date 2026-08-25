@@ -1,27 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteSettings } from '../../lib/queries';
 
 const locale = Astro.currentLocale || 'lt';
-const isLt = locale === 'lt';
+const settings = await getSiteSettings(locale);
+const translation = settings?.translations?.[0];
+const content = translation?.servicesContent;
 ---
 
 <BaseLayout 
-  title={isLt ? 'Paslaugos' : 'Services'} 
-  description={isLt ? 'Mūsų teikiamos paslaugos' : 'Our services'} 
-  locale={locale}
+  title={locale === 'lt' ? 'Paslaugos' : 'Services'} 
+  description={locale === 'lt' ? 'Mūsų teikiamos paslaugos' : 'Our services'}
 >
   <main>
-    <section class="static-page">
+    <section class="services-page">
       <div class="container">
-        <h1>{isLt ? 'Paslaugos' : 'Services'}</h1>
-        <p>{isLt ? 'Čia bus rodomos mūsų teikiamos paslaugos.' : 'Our services will be shown here.'}</p>
+        <h1>{locale === 'lt' ? 'Paslaugos' : 'Services'}</h1>
+        {content && content.length > 0 ? (
+          <div class="services-content" set:html={content} />
+        ) : (
+          <p>{locale === 'lt' ? 'Čia bus rodomos mūsų teikiamos paslaugos.' : 'Our services will be shown here.'}</p>
+        )}
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .static-page {
+  .services-page {
     padding: 4rem 0;
   }
   .container {
@@ -38,11 +44,19 @@ const isLt = locale === 'lt';
     margin-bottom: 2rem;
     text-transform: none;
   }
-  p {
+  .services-content {
     font-family: var(--font-body);
     font-size: 15px;
     line-height: 22.5px;
     color: #000000;
     max-width: 800px;
+  }
+  .services-content :global(p) {
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 1.5rem;
+    }
   }
 </style>

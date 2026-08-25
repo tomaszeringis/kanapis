@@ -1,0 +1,115 @@
+---
+import type { TechnicalSpecifications } from '../../lib/queries';
+import type { Locale } from '../../lib/locales';
+
+interface Props {
+  specs: TechnicalSpecifications;
+  locale: Locale;
+}
+
+const { specs, locale } = Astro.props;
+
+const specLabels: Record<string, { lt: string; en: string }> = {
+  availableLength: { lt: 'Galimas ilgis', en: 'Available Length' },
+  profileHeight: { lt: 'Profilio aukštis', en: 'Profile Height' },
+  coveredWidth: { lt: 'Dengtas plotis', en: 'Covered Width' },
+  overallWidth: { lt: 'Bendras plotis', en: 'Overall Width' },
+  sheetThickness: { lt: 'Lakšto storis', en: 'Sheet Thickness' },
+  productWeight: { lt: 'Svoris', en: 'Product Weight' },
+  minimumSlope: { lt: 'Minimalus nuolydis', en: 'Minimum Slope' },
+  minimumBendingRadius: { lt: 'Minimalus lankstumo spindulys', en: 'Minimum Bending Radius' },
+  waveStep: { lt: 'Bangos žingsnis', en: 'Wave Step' },
+  waveHeight: { lt: 'Bangos aukštis', en: 'Wave Height' },
+};
+
+const specUnits: Record<string, string> = {
+  profileHeight: 'mm',
+  coveredWidth: 'mm',
+  overallWidth: 'mm',
+  sheetThickness: 'mm',
+  productWeight: 'kg/m²',
+  minimumSlope: '°',
+  minimumBendingRadius: 'm',
+  waveStep: 'mm',
+  waveHeight: 'mm',
+};
+
+const entries = Object.entries(specs).filter(([key]) => key !== 'coatings' && specs[key as keyof TechnicalSpecifications]);
+---
+
+<div class="product-specs">
+  <h3>{locale === 'lt' ? 'Specifikacijos' : 'Technical Specifications'}</h3>
+  <ul>
+    {entries.map(([key, value]) => (
+      <li>
+        <span class="spec-label">{specLabels[key]?.[locale] || key}</span>
+        <span class="spec-value">{value} {specUnits[key] || ''}</span>
+      </li>
+    ))}
+    {specs.coatings && specs.coatings.length > 0 && (
+      <li class="spec-coatings">
+        <span class="spec-label">{locale === 'lt' ? 'Padengimai' : 'Coatings'}</span>
+        <ul class="coatings-list">
+          {specs.coatings.map(c => (
+            <li>{c.name} {c.thickness ? `(${c.thickness})` : ''}</li>
+          ))}
+        </ul>
+      </li>
+    )}
+  </ul>
+</div>
+
+<style>
+  .product-specs {
+    border: 1px solid var(--color-border, #959595);
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #ffffff;
+  }
+  .product-specs h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--color-text, #000000);
+    margin-bottom: 1rem;
+    text-transform: none;
+  }
+  .product-specs ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .product-specs li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #E8E6E6;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22.5px;
+    color: var(--color-text, #000000);
+  }
+  .product-specs li:last-child {
+    border-bottom: none;
+  }
+  .spec-label {
+    color: #666666;
+    font-weight: 400;
+  }
+  .spec-value {
+    font-weight: 500;
+  }
+  .spec-coatings {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .coatings-list {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .coatings-list li {
+    border-bottom: none;
+    padding: 0.25rem 0;
+    display: list-item;
+  }
+</style>

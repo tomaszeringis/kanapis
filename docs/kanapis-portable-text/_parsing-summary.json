@@ -1,0 +1,46 @@
+{
+  "total": 34,
+  "processed": 28,
+  "skipped": 0,
+  "excluded": 6,
+  "byCategory": {
+    "roofing": 11,
+    "fencing": 7,
+    "products": 2,
+    "pergolas": 2,
+    "other": 6
+  },
+  "products": [
+    "arkinis-sinusinis-profilis-ag-s-kanapis.json",
+    "auska-erpinis-profilis-35015-mm-1130-mm-blizgi-m-kanapis.json",
+    "blinds-60-blind-kanapis.json",
+    "blinds-60-medium-kanapis.json",
+    "egle-60-blind-kanapis.json",
+    "egle-60-medium-kanapis.json",
+    "garden-customized-modern-bioclimatic-motorized-aluminium-glass-pergola-kanapis.json",
+    "lygi-skarda-arcelormittal-dongbu-steel-dongkuk-steel-santander-marcegaglia-kanap.json",
+    "pergola-classic-3x4-m.json",
+    "romb-40100-blind-kanapis.json",
+    "romb-40135-medium-kanapis.json",
+    "romb-60120-blind-kanapis.json",
+    "sinusinis-profilis-s-19-kanapis.json",
+    "skalvis-erpinis-profilis-35015-mm-1130-mm-blizgi-m-kanapis.json",
+    "t11-sienai-ir-pakalimams-kanapis.json",
+    "t16-kanapis.json",
+    "t20-kanapis.json",
+    "t4-sienai-ir-pakalimams-kanapis.json",
+    "t45-kanapis.json",
+    "u-form-60-blind-holes-kanapis.json",
+    "u-form-60-blind-kanapis.json",
+    "valcuoti-laktai-klasika-kanapis.json"
+  ],
+  "services": [],
+  "other": [
+    "mb-kanapis-plienini-stog-23.json",
+    "mb-kanapis-plienini-stog-33.json",
+    "mb-kanapis-plienini-stog.json",
+    "mb-kanapis.json",
+    "mb-kanapisplienins-dangos.json",
+    "mb-kanapisskardins-tvoros.json"
+  ]
+}

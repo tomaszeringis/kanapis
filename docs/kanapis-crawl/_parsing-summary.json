@@ -1,0 +1,52 @@
+{
+  "total": 34,
+  "processed": 34,
+  "skipped": 0,
+  "byCategory": {
+    "electrical": 6,
+    "roofing": 11,
+    "fencing": 7,
+    "products": 2,
+    "pergolas": 2,
+    "other": 6
+  },
+  "products": [
+    "anran-5mp-security-camera-wireless-outdoor-for-home-wifi-ptz360-auto-tracking-ka.json",
+    "arkinis-sinusinis-profilis-ag-s-kanapis.json",
+    "auska-erpinis-profilis-35015-mm-1130-mm-blizgi-m-kanapis.json",
+    "blinds-60-blind-kanapis.json",
+    "blinds-60-medium-kanapis.json",
+    "egle-60-blind-kanapis.json",
+    "egle-60-medium-kanapis.json",
+    "garden-customized-modern-bioclimatic-motorized-aluminium-glass-pergola-kanapis.json",
+    "lygi-skarda-arcelormittal-dongbu-steel-dongkuk-steel-santander-marcegaglia-kanap.json",
+    "misecu-super-hd-5mp-4mp-h265-surveillance-ip-poe-camera-microphone-dome-indoor-k.json",
+    "pergola-classic-3x4-m.json",
+    "reolink-smart-security-camera-5mp-poe-outdoor-infrared-night-vision-dome-ip-kana.json",
+    "romb-40100-blind-kanapis.json",
+    "romb-40135-medium-kanapis.json",
+    "romb-60120-blind-kanapis.json",
+    "sinusinis-profilis-s-19-kanapis.json",
+    "skalvis-erpinis-profilis-35015-mm-1130-mm-blizgi-m-kanapis.json",
+    "solar-light-outdoors-3-heads-remote-control-ip65-waterproof-270-led-3-modes-kana.json",
+    "solar-lights-outdoor-pir-motion-sensor-cob-solar-led-light-outdoor-waterproof-ka.json",
+    "t11-sienai-ir-pakalimams-kanapis.json",
+    "t16-kanapis.json",
+    "t20-kanapis.json",
+    "t4-sienai-ir-pakalimams-kanapis.json",
+    "t45-kanapis.json",
+    "techage-h265-5mp-4k-security-poe-ip-camera-human-detection-for-nvr-system-kanapi.json",
+    "u-form-60-blind-holes-kanapis.json",
+    "u-form-60-blind-kanapis.json",
+    "valcuoti-laktai-klasika-kanapis.json"
+  ],
+  "services": [],
+  "other": [
+    "mb-kanapis-plienini-stog-23.json",
+    "mb-kanapis-plienini-stog-33.json",
+    "mb-kanapis-plienini-stog.json",
+    "mb-kanapis.json",
+    "mb-kanapisplienins-dangos.json",
+    "mb-kanapisskardins-tvoros.json"
+  ]
+}

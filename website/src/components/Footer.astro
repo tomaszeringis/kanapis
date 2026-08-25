@@ -1,18 +1,25 @@
 ---
-import type { Locale } from '../lib/locales';
-import LanguageSwitcher from './LanguageSwitcher.astro';
+import type { Locale } from "@lib/locales";
 
 interface Props {
-  currentLocale: Locale;
-  currentPath: string;
+  currentLocale?: Locale;
+  currentPath?: string;
 }
 
-const { currentLocale, currentPath } = Astro.props;
+const currentLocale = Astro.props.currentLocale || Astro.currentLocale || 'lt';
 
-const footerLinks = {
+const footerLinks: Record<Locale, {
+  products: { text: string; href: string }[];
+  customerService: { text: string; href: string }[];
+  aboutUs: { text: string; href: string }[];
+  resources: { text: string; href: string }[];
+  social: { text: string; href: string }[];
+}> = {
   lt: {
     products: [
-      { text: 'Mediniai sėdynės', href: '/lt/produktai/namų-dekoras' },
+      { text: 'Stogai', href: '/lt/kategorijos/stogai' },
+      { text: 'Tvora', href: '/lt/kategorijos/tvora' },
+      { text: 'Pergolos', href: '/lt/kategorijos/pergolos' },
     ],
     customerService: [
       { text: 'Kontaktai', href: '/lt/kontaktai' },
@@ -31,13 +38,13 @@ const footerLinks = {
       { text: 'Instagram', href: 'https://www.instagram.com/mbkanapis' },
       { text: 'Facebook', href: 'https://www.facebook.com/MBKanapis' },
       { text: 'YouTube', href: 'https://www.youtube.com/channel/UC7c_tVddneXhLUjSxMp36aQ' },
-      { text: 'Twitter', href: 'https://twitter.com/MBKanapis' },
-      { text: 'Pinterest', href: 'https://www.pinterest.com/MB_kanapis/' },
     ]
   },
   en: {
     products: [
-      { text: 'Wooden Sheds', href: '/en/products/home-decor' },
+      { text: 'Roofing', href: '/en/categories/roofing' },
+      { text: 'Fencing', href: '/en/categories/fencing' },
+      { text: 'Pergolas', href: '/en/categories/pergolas' },
     ],
     customerService: [
       { text: 'Contact Us', href: '/en/contact' },
@@ -56,194 +63,244 @@ const footerLinks = {
       { text: 'Instagram', href: 'https://www.instagram.com/mbkanapis' },
       { text: 'Facebook', href: 'https://www.facebook.com/MBKanapis' },
       { text: 'YouTube', href: 'https://www.youtube.com/channel/UC7c_tVddneXhLUjSxMp36aQ' },
-      { text: 'Twitter', href: 'https://twitter.com/MBKanapis' },
-      { text: 'Pinterest', href: 'https://www.pinterest.com/MB_kanapis/' },
     ]
   }
 };
 
 const links = footerLinks[currentLocale] || footerLinks.lt;
 const isLt = currentLocale === 'lt';
+const currentYear = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-  <div class="footer-container">
-    <div class="footer-grid">
-      <div class="footer-column">
-        <h4 class="footer-heading">{isLt ? 'PRODUKTAI' : 'PRODUCTS'}</h4>
-        <ul class="footer-links">
-          {links.products.map((link) => (
-            <li><a href={link.href}>{link.text}</a></li>
-          ))}
-        </ul>
-      </div>
+<footer class="main-footer">
+    <div class="section-container footer footer-primary">
+        <div class="footer-brand">
+            <a href={isLt ? '/lt/' : '/en/'} class="headline logo" aria-label="MB Kanapis home">
+                MB Kanapis
+            </a>
+            <p class="site-description">
+                {isLt
+                    ? 'Stogai, tvoros, pergolos ir kitos statybinės medžiagos'
+                    : 'Roofing, fencing, pergolas and other building materials'}
+            </p>
 
-      <div class="footer-column">
-        <h4 class="footer-heading">{isLt ? 'KLIENTŲ APTARNAVIMAS' : 'CUSTOMER SERVICE'}</h4>
-        <ul class="footer-links">
-          {links.customerService.map((link) => (
-            <li><a href={link.href}>{link.text}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="footer-column">
-        <h4 class="footer-heading">{isLt ? 'APIE MUS' : 'ABOUT US'}</h4>
-        <ul class="footer-links">
-          {links.aboutUs.map((link) => (
-            <li><a href={link.href}>{link.text}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="footer-column">
-        <h4 class="footer-heading">{isLt ? 'RESURSAI' : 'RESOURCES'}</h4>
-        <ul class="footer-links">
-          {links.resources.map((link) => (
-            <li><a href={link.href}>{link.text}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="footer-column">
-        <h4 class="footer-heading">{isLt ? 'SEKITE MUS' : 'FOLLOW'}</h4>
-        <ul class="footer-links">
-          {links.social.map((link) => (
-            <li><a href={link.href} target="_blank" rel="noopener noreferrer">{link.text}</a></li>
-          ))}
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="footer-bottom-container">
-        <p>&copy; {new Date().getFullYear()} MB Kanapis. {isLt ? 'Visos teisės saugomos.' : 'All rights reserved.'}</p>
-        <div class="footer-bottom-links">
-          <a href="/lt/returns">{isLt ? 'Atsijungimas ir grąžinimas' : 'Shipping & Returns'}</a>
-          <a href="/lt/terms-and-conditions">{isLt ? 'Terminai ir sąlygos' : 'Terms & Conditions'}</a>
+            <address class="footer-nav-list contact-info">
+                <p class="phone">
+                    <span class="label">T.</span>
+                    <a href="tel:+37060012345">+370 600 12345</a>
+                </p>
+                <p class="email">
+                    <span class="label">E.</span>
+                    <a href="mailto:info@kanapis.com">info@kanapis.com</a>
+                </p>
+            </address>
         </div>
-      </div>
+
+        <nav class="footer-navigation" aria-label="Footer navigation">
+            <div class="footer-nav-section">
+                <h2 class="headline footer-heading">{isLt ? 'PRODUKTAI' : 'PRODUCTS'}</h2>
+                <ul class="footer-nav-list">
+                    {links.products.map((link) => (
+                        <li>
+                            <a href={link.href} class="footer-link">{link.text}</a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <div class="footer-nav-section">
+                <h2 class="headline footer-heading">{isLt ? 'KLIENTŲ APTARNAVIMAS' : 'CUSTOMER SERVICE'}</h2>
+                <ul class="footer-nav-list">
+                    {links.customerService.map((link) => (
+                        <li>
+                            <a href={link.href} class="footer-link">{link.text}</a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <div class="footer-nav-section">
+                <h2 class="headline footer-heading">{isLt ? 'APIE MUS' : 'ABOUT US'}</h2>
+                <ul class="footer-nav-list">
+                    {links.aboutUs.map((link) => (
+                        <li>
+                            <a href={link.href} class="footer-link">{link.text}</a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <div class="footer-nav-section">
+                <h2 class="headline footer-heading">{isLt ? 'RESURSAI' : 'RESOURCES'}</h2>
+                <ul class="footer-nav-list">
+                    {links.resources.map((link) => (
+                        <li>
+                            <a href={link.href} class="footer-link">{link.text}</a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            <div class="footer-nav-section">
+                <h2 class="headline footer-heading">{isLt ? 'SEKITE MUS' : 'FOLLOW'}</h2>
+                <ul class="footer-nav-list social-links-list">
+                    {links.social.map((link) => (
+                        <li class="social-item">
+                            <a
+                                href={link.href}
+                                aria-label={link.text}
+                                class="footer-link social-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {link.text}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </nav>
     </div>
-  </div>
+
+    <div class="footer footer-secondary">
+        <div class="copyright">
+            <p>&copy; MB Kanapis {currentYear}.</p>
+        </div>
+        <div class="location">
+            <p>{isLt ? 'Lietuva' : 'Lithuania'}</p>
+        </div>
+    </div>
 </footer>
 
 <style>
-  .site-footer {
-    background: #E8E6E6;
-    padding-top: 4rem;
-    margin-top: 4rem;
-  }
-
-  .footer-container {
-    max-width: 1328px;
-    margin: 0 auto;
-    padding: 0 56px;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 2rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid #959595;
-  }
-
-  .footer-column {
-    min-width: 0;
-  }
-
-  .footer-heading {
-    font-family: 'oswald-medium', 'Oswald', sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 19.6px;
-    color: #000000;
-    margin-bottom: 1.25rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-  }
-
-  .footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .footer-links li {
-    margin-bottom: 0.75rem;
-  }
-
-  .footer-links a {
-    font-family: 'montserrat', 'Montserrat', sans-serif;
-    font-size: 14px;
-    line-height: 22.5px;
-    color: #000000;
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .footer-links a:hover {
-    color: #0000EE;
-    text-decoration: underline;
-  }
-
-  .footer-bottom {
-    padding: 1.5rem 0;
-  }
-
-  .footer-bottom-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .footer-bottom p {
-    font-family: 'montserrat', 'Montserrat', sans-serif;
-    font-size: 14px;
-    line-height: 22.5px;
-    color: #000000;
-    margin: 0;
-  }
-
-  .footer-bottom-links {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .footer-bottom-links a {
-    font-family: 'montserrat', 'Montserrat', sans-serif;
-    font-size: 14px;
-    line-height: 22.5px;
-    color: #000000;
-    text-decoration: none;
-  }
-
-  .footer-bottom-links a:hover {
-    color: #0000EE;
-    text-decoration: underline;
-  }
-
-  @media (max-width: 1024px) {
-    .footer-grid {
-      grid-template-columns: repeat(3, 1fr);
+    a {
+        transition: all var(--transition-short);
     }
-  }
 
-  @media (max-width: 768px) {
-    .footer-grid {
-      grid-template-columns: repeat(2, 1fr);
+    a:active {
+        color: var(--color-text-primary);
     }
-    .footer-bottom-container {
-      flex-direction: column;
-      text-align: center;
-    }
-  }
 
-  @media (max-width: 480px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
+    .main-footer {
+        background-color: var(--color-background, #f1f1f1);
+        padding-block: var(--px-112) var(--px-28);
+        padding-inline: var(--px-64);
+        color: var(--color-text-dark, #4f4f4f);
+        font-size: var(--text-sm);
     }
-  }
+
+    .footer {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .headline {
+        color: var(--color-text-primary);
+    }
+
+    .main-footer p {
+        opacity: 1;
+    }
+
+    .footer-primary {
+        margin-bottom: var(--px-112);
+    }
+
+    .logo {
+        display: inline-block;
+        margin-bottom: var(--px-28);
+        font-size: var(--text-xl);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .site-description {
+        margin-bottom: var(--px-32);
+    }
+
+    .footer-navigation {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        justify-content: space-between;
+        width: 100%;
+        margin-left: 16%;
+        gap: var(--px-96);
+    }
+
+    .footer-heading {
+        margin-bottom: var(--px-16);
+        font-size: var(--text-lg);
+        letter-spacing: -0.02em;
+        font-weight: 500;
+        text-wrap: nowrap;
+    }
+
+    .footer-nav-list {
+        display: inline-flex;
+        flex-direction: column;
+        font-size: var(--text-sm);
+        gap: var(--px-8);
+        text-wrap: nowrap;
+    }
+
+    .social-link {
+        display: flex;
+        align-items: center;
+        gap: var(--px-6);
+    }
+
+    .contact-info {
+        font-style: normal;
+    }
+
+    .footer-secondary {
+        font-weight: 500;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        a:hover {
+            color: var(--color-text-primary);
+        }
+    }
+
+    @media screen and (max-width: 64rem) {
+        .main-footer {
+            padding-top: var(--px-80);
+            padding-inline: var(--px-28);
+        }
+
+        .footer {
+            flex-wrap: wrap;
+            gap: var(--px-48);
+        }
+
+        .footer-navigation {
+            margin-left: 0;
+            width: auto;
+        }
+
+        .footer-primary {
+            margin-bottom: var(--px-80);
+        }
+    }
+
+    @media screen and (max-width: 37.5rem) {
+        .main-footer {
+            padding-top: var(--px-64);
+        }
+
+        .footer-navigation {
+            grid-template-columns: 1fr;
+            width: 100%;
+            gap: var(--px-28);
+        }
+
+        .footer-secondary {
+            gap: var(--px-6) var(--px-48);
+        }
+
+        .footer-primary {
+            margin-bottom: var(--px-48);
+        }
+    }
 </style>
